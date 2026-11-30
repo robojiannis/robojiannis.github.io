@@ -7,7 +7,7 @@ window.PORTFOLIO = {
     email: "robojiannis [at] gmail [dot] com",
     linkedin: "https://www.linkedin.com/in/jiannissotiropoulos/",
     hire: [
-      "I founded and ran Honig Studios, a digital production studio in Berlin for sixteen years as product owner, software engineer, and technical product manager.",
+      "Senior Technical Product Manager. Co-founder of Honig Studios, a digital products company in Berlin, 2010 to 2026, working as technical product manager, product owner, and software engineer.",
       "What I care about is still the same — I pick the stack, ship the product, and stay after launch.",
     ],
     proof: [
@@ -64,17 +64,17 @@ window.PORTFOLIO = {
       org: "whether",
       type: "own",
       seats: ["product", "solutions"],
-      roleLabel: "Product Owner & Technical Lead",
-      years: "2026",
+      roleLabel: "Product Lead & Engineer",
+      years: "Jan 2026 – present",
       yearStart: 2026,
       yearSort: 2026,
       scope: null,
       partners: [],
       team: "1",
       story:
-        "whether.games gives game developers an honest, data-backed read on their pitch before it goes to publishers: they submit their deck to an encrypted inbox and get a fit report back — market fit, competition, and presentation, read against the publisher’s own lens.\n\nIt scores against the publisher’s own lens — genre, audience, budget, content policy — using Steam shelf signals and curated market references. Developers get the same read, so they can change the game and the pitch instead of guessing why it was a pass.",
+        "whether.games is a B2B AI platform that scores inbound pitch decks against each publisher’s investment criteria, giving developers an honest, data-backed read before the pitch goes out.\n\nA hybrid-RAG pipeline (Vertex AI, TypeScript, GCP, PostgreSQL) combines full-deck context, vector retrieval and live market data. Developers get the same read, so they can change the game and the pitch instead of guessing why it was a pass.",
       responsibilities:
-        "I am the product owner and technical lead, and build it independently — product, engineering and business, end to end: the encrypted inbox for pitches, the scoring pipeline behind the fit report, and the live market data it has to stand on.",
+        "I designed, built and launched the platform and run it in production, with automated alerting and latency checks. The first B2B accounts are onboarded and it now processes hundreds of submissions.",
       scopeNote: null,
       partnersNote: null,
       result:null,      awards: null,
