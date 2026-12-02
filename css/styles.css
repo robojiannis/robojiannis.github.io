@@ -388,7 +388,7 @@ button {
   top: calc(100% + 4px);
   right: 0; /* both boxes hang from the right edge of their filter: same place every time */
   z-index: 5;
-  width: 200px;
+  width: 250px;
   padding: 8px 14px;
   border-radius: 4px;
   background: rgba(8, 23, 27, 0.9);
