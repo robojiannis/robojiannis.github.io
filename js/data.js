@@ -36,7 +36,7 @@ window.PORTFOLIO = {
       roles: ["tpm","hop"],
       kind: "web",
       outcome: "B2B AI platform, first accounts onboarded",
-      card: {"role": "I built and led the product in a small team of four. Developers submit a pitch and get a fit report against a publisher’s own criteria.", "impact": "First B2B accounts are onboarded and it processes hundreds of pitch submissions.", "did": "Product, the LLM evaluation pipeline on Vertex AI, the frontend and backend on GCP, payments, and the automation for outreach and onboarding.", "story": "Scores market fit, competition and presentation, so developers can fix the game and the pitch before a publisher says no.", "tile": "   ·  ~    ·   -   ~  ·\n       _.-~~-._      ·\n  ><(  · ~ ·  o )   ~\n ·     `-~~~-'    -\n   whether.games   ·  ~", "title": "Technical Lead"},
+      card: {"role": "I lead the product in a team of four and wrote all the code. Developers submit a pitch and get a fit report against a publisher’s own criteria.", "impact": "First B2B accounts are onboarded and it processes hundreds of pitch submissions.", "did": "Product, the LLM evaluation pipeline on Vertex AI, the frontend and backend on GCP, payments, and the automation for outreach and onboarding.", "story": "Scores market fit, competition and presentation, so developers can fix the game and the pitch before a publisher says no.", "tile": "   ·  ~    ·   -   ~  ·\n       _.-~~-._      ·\n  ><(  · ~ ·  o )   ~\n ·     `-~~~-'    -\n   whether.games   ·  ~", "title": "Technical Lead"},
       roleLabel: "Product Lead & Engineer",
       years: "Jan 2026 – present",
       yearStart: 2026,
@@ -48,8 +48,8 @@ window.PORTFOLIO = {
         "whether.games is a B2B AI platform that scores a game pitch deck against a publisher’s investment criteria. Developers get an honest, data-backed read before they send the pitch.\n\nA hybrid-RAG pipeline (Vertex AI, TypeScript, GCP, PostgreSQL) combines the full deck, vector retrieval and live market data. Every developer gets a consistent read, so they can change the game and the pitch instead of guessing why a publisher passed.",
       responsibilities:
         {
-        all: "I led a team of four and built the product, including its automated alerting and latency checks.",
-        tpm: "I led a team of four and focused on the LLM evaluation pipeline on Vertex AI, the frontend and backend on GCP, payments, and the automation for outreach and onboarding. The product runs with automated alerting and latency checks.",
+        all: "I lead the product in a team of four and wrote all the code, including its automated alerting and latency checks.",
+        tpm: "I lead the product in a team of four and wrote all the code: the LLM evaluation pipeline on Vertex AI, the frontend and backend on GCP, payments, and the automation for outreach and onboarding. The product runs with automated alerting and latency checks.",
         hop: "I designed the product and made the product decisions, from the fit report against a publisher’s own criteria to landing the first B2B accounts. I also built it and run it in production.",
       },
       scopeNote: null,
