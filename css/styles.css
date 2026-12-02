@@ -212,7 +212,7 @@ button {
 /* Deeper water: the content keeps the column. Koi stay sharp in open water
    and only blur where they pass under content (see .scrim). */
 .deep {
-  padding: 56px 0 72px;
+  padding: 0 0 72px;
 }
 
 /* A soft patch of deeper water behind one group of content: blurred, darkened,
