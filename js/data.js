@@ -1,47 +1,28 @@
 window.PORTFOLIO = {
-  // One view per CV: ?role= picks it. Each view leads with its own projects and offers its own CV.
+  // One view per CV: ?role= picks it. Each view has its own line under the claim, intro and CV.
   views: {
     all: {
+      sub: ["Product, code and operations:", "usually separate hires."],
       lede: "Co-founder of Honig Studios in Berlin, 2010 to 2026: sixteen years of games and apps, from first prototype to live ops.",
-      leads: ["lost-glitches", "el-hijo", "whether"],
       cv: null,
     },
     hop: {
+      sub: ["A Head of Product", "who also writes code and runs operations."],
       lede: "Head of Product on The Lost Glitches, a live game that reached 300,000 players and €5M in funding, and on El Hijo, launched on eight platforms with THQ Nordic.",
-      leads: ["lost-glitches", "el-hijo", "ooigo"],
       cv: { EN: "media/CVs/Sotiropoulos - Head of Product - CV (en).pdf", DE: "media/CVs/Sotiropoulos - Head of Product - CV (de).pdf" },
     },
     tpm: {
+      sub: ["A technical PM", "who has also run product and operations."],
       lede: "Technical product manager who picks the stack and writes code when it helps: Sony Music’s audiobook app, payments across three storefronts, release-to-test cut from days to hours.",
-      leads: ["whether", "lost-glitches", "spiral"],
       cv: { EN: "media/CVs/Sotiropoulos - TPM - CV(en).pdf", DE: "media/CVs/Sotiropoulos - TPM -CV(de).pdf" },
     },
     ops: {
+      sub: ["An operations lead", "who also builds the product."],
       lede: "Co-founder and managing director of Honig Studios for sixteen years: budgets, contracts, payroll and hiring, a team grown from 4 to 35, and 10+ public funding programmes delivered.",
-      leads: ["honig", "lost-glitches", "el-hijo"],
       cv: { EN: "media/CVs/Sotiropoulos - Operations - CV (en).pdf" },
     },
   },
   projects: [
-    {
-      "id": "honig",
-      "name": "Honig Studios",
-      "org": "honig",
-      "type": "own",
-      "roles": [
-        "ops",
-        "hop"
-      ],
-      "years": "2010–2026",
-      "yearStart": 2010,
-      "yearSort": 2026,
-      "wide": true,
-      "outcome": "Team grown from 4 to 35, 10+ funding programmes",
-      "story": "A Berlin digital products company: our own games and apps, and client products for broadcasters, foundations, labels and publishers.",
-      "responsibilities": "Budgets, cash flow, bookkeeping with our tax advisor, invoicing, contracts, payroll, hiring and the office lease.",
-      "visual": { "kind": "image", "src": "media/honig.jpg" },
-      "card": {"role": "I ran the company underneath the products: finance, people, funding and the systems everyone worked in.", "impact": "More than ten public funding programmes delivered and reported, €5M in funding on The Lost Glitches, and a team that grew from 4 to 35 including people outside Germany.", "did": "Budgets, cash flow, bookkeeping with our tax advisor, invoicing, contracts, payroll, hiring and the office lease.", "story": "A Berlin digital products company: our own games and apps, and client products for broadcasters, foundations, labels and publishers.", "tile": "  4 ─────── · ─────────── · ──────────── · ─────── 35\n2010       Milli        El Hijo      The Lost Glitches  2026", "title": "Co-founder & Managing Director"}
-    },
     {
       id: "whether",
       name: "whether.games",

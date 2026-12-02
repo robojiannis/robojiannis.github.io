@@ -1,51 +1,47 @@
 import { createAsciiReveal } from "./vendor/ascii-reveal.js";
+import { asciiSelect } from "./ascii-select.js?v=5";
 
 const ROLE = { tpm: "Technical Product Manager", hop: "Head of Product", ops: "Operations" };
 const SHORT = { ...ROLE, tpm: "Technical PM" };
 const KIND = { game: "Game", web: "Web", app: "App" };
-const kindLabel = (p) => KIND[p.kind] || "Studio"; // Honig is the company, not a product
 // Old ?role= values from earlier CVs and links.
 const OLD_ROLE = { technical: "tpm", solutions: "tpm", programming: "tpm", product: "hop", lead: "hop", management: "hop", production: "ops" };
-const LIMIT = 5;
 
 const data = window.PORTFOLIO;
 const byId = new Map(data.projects.map((p) => [p.id, p]));
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const cardsEl = document.getElementById("cards");
 const ledeEl = document.getElementById("lede-role");
+const subEl = document.getElementById("sub-role");
 const rowsEl = document.getElementById("rows");
 const countEl = document.getElementById("more-count");
-const moreBtn = document.getElementById("more-toggle");
 const tableHead = document.getElementById("table-head");
-
-const state = { role: "all", kind: "all", open: null, showAll: false, picks: [] };
+// Both filters take several values; empty means all. ?role=hop,tpm&type=game
+const state = { roles: [], kinds: [], open: null };
+const list = (v) => String(v || "").split(",").map((s) => s.trim()).filter(Boolean);
 
 function parseQuery() {
   const params = new URLSearchParams(location.search);
-  const raw = params.get("role") || params.get("seat") || "all";
-  state.role = (ROLE[raw] ? raw : OLD_ROLE[raw]) || "all";
-  const kind = params.get("type");
-  state.kind = KIND[kind] ? kind : "all";
-  // ?show= from CV links picks the selected projects, in order.
-  const show = String(params.get("show") || "").split(",").map((s) => s.trim()).filter((id) => byId.has(id));
-  state.picks = [...new Set(show)];
+  state.roles = [...new Set(list(params.get("role") || params.get("seat")).map((r) => (ROLE[r] ? r : OLD_ROLE[r])).filter(Boolean))];
+  state.kinds = [...new Set(list(params.get("type")).filter((k) => KIND[k]))];
 }
 
 function writeQuery() {
   const url = new URL(location.href);
   url.searchParams.delete("seat");
-  if (state.role === "all") url.searchParams.delete("role");
-  else url.searchParams.set("role", state.role);
-  if (state.kind === "all") url.searchParams.delete("type");
-  else url.searchParams.set("type", state.kind);
-  history.replaceState({}, "", url);
+  for (const [key, vals] of [["role", state.roles], ["type", state.kinds]]) {
+    if (vals.length) url.searchParams.set(key, vals.join(","));
+    else url.searchParams.delete(key);
+  }
+  history.replaceState({}, "", url.toString().replaceAll("%2C", ","));
 }
 
 const esc = (v) =>
   String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const matches = (p) => state.kind === "all" || p.kind === state.kind;
-const view = () => data.views[state.role];
-const leads = () => (state.picks.length ? state.picks : view().leads);
+const matches = (p) =>
+  (!state.roles.length || p.roles.some((r) => state.roles.includes(r))) && (!state.kinds.length || state.kinds.includes(p.kind));
+// The hero speaks to one role only when exactly one is picked; otherwise it is the neutral default.
+const viewKey = () => (state.roles.length === 1 ? state.roles[0] : "all");
+const view = () => data.views[viewKey()];
 
 // Email is assembled here so the address is not sitting in the HTML for scrapers.
 const EMAIL = ["robojiannis", "gmail.com"].join("@");
@@ -53,7 +49,7 @@ function actions() {
   const cv = view().cv;
   const cvLinks = cv
     ? Object.entries(cv).map(([lang, href], i) =>
-        `<a class="btn${i ? " btn-quiet" : ""}" href="${encodeURI(href)}" download aria-label="${ROLE[state.role]} CV, PDF, ${lang}">${i ? lang : `Download CV · ${lang}`}</a>`).join("")
+        `<a class="btn${i ? " btn-quiet" : ""}" href="${encodeURI(href)}" download aria-label="${ROLE[viewKey()]} CV, PDF, ${lang}">${i ? lang : `Download CV · ${lang}`}</a>`).join("")
     : `<a class="btn" href="https://www.linkedin.com/in/jiannissotiropoulos/" rel="noreferrer">LinkedIn</a>`;
   return `<a class="btn btn-primary" href="mailto:${EMAIL}">Email me</a>${cvLinks}`;
 }
@@ -72,7 +68,7 @@ function details(p, withYears) {
     press ? `<div class="wide press"><h4 class="label">Press</h4>${press}</div>` : ""}</div>`;
 }
 
-// Open: the video plays. Closed: the poster shows, and the video plays on hover (see below).
+// An open row plays its video.
 function media(p, open) {
   const v = p.visual;
   if (v && v.kind === "video")
@@ -83,28 +79,12 @@ function media(p, open) {
   return p.card.tile ? `<div class="media tile"><pre aria-hidden="true">${esc(p.card.tile)}</pre></div>` : "";
 }
 
-function card(p) {
-  const c = p.card;
-  const open = state.open === p.id;
-  return `<article class="card${open ? " is-open" : ""}" data-id="${p.id}">
-    <div class="thumb">${media(p, open)}</div>
-    <div class="card-body scrim">
-      <div class="card-title"><h3>${esc(p.name)}</h3></div>
-      <p class="card-meta">${kindLabel(p)} · ${esc(p.years)}</p>
-      ${c.stat ? `<p class="card-stat"><b>${esc(c.stat)}</b>${esc(c.statLabel)}</p>` : c.title ? `<p class="card-stat">${esc(c.title)}</p>` : ""}
-      <p class="card-role">${esc(c.role || p.outcome)}</p>
-      <button type="button" class="linkbtn toggle" data-id="${p.id}" aria-expanded="${open}" aria-label="${open ? "Close" : "Details"}: ${esc(p.name)}">${open ? "Close" : "Details"}</button>
-    </div>
-    ${open ? details(p) : ""}
-  </article>`;
-}
-
 function row(p) {
   const open = state.open === p.id;
   return `<div class="row${open ? " is-open" : ""}" data-id="${p.id}">
     <button type="button" class="row-line toggle" data-id="${p.id}" aria-expanded="${open}">
       <span class="row-name">${esc(p.name)}</span>
-      <span class="row-type">${kindLabel(p)}</span>
+      <span class="row-type">${KIND[p.kind]}</span>
       <span class="row-role">${p.roles.map((r) => SHORT[r]).join(" · ")}</span>
       <span class="row-partners">${p.partners && p.partners.length ? esc(p.partners.join(" · ")) : "—"}</span>
       <span>${esc(p.outcome)}</span>
@@ -113,25 +93,23 @@ function row(p) {
   </div>`;
 }
 
+// One table of every project that matches both filters, newest first; none is highlighted.
 function render() {
-  const lead = leads();
-  const rest = data.projects
-    .filter((p) => !lead.includes(p.id))
+  const matching = data.projects
+    .filter(matches)
     .sort((a, b) => b.yearSort - a.yearSort || b.yearStart - a.yearStart);
-  const matching = rest.filter(matches);
 
+  const [sub, subEm] = view().sub;
+  subEl.innerHTML = `${esc(sub)} <em>${esc(subEm)}</em>`;
   ledeEl.textContent = view().lede;
   document.querySelectorAll("[data-actions]").forEach((el) => (el.innerHTML = actions()));
-  cardsEl.innerHTML = lead.map((id) => card(byId.get(id))).join("");
   rowsEl.innerHTML = matching.length
-    ? (state.showAll ? matching : matching.slice(0, LIMIT)).map(row).join("")
-    : `<p class="empty">Every ${KIND[state.kind].toLowerCase()} project is already in Selected work above.</p>`;
-  countEl.textContent = `${matching.length} more project${matching.length === 1 ? "" : "s"}`;
+    ? matching.map(row).join("")
+    : `<p class="empty">No projects match these filters.</p>`;
+  countEl.textContent = `${matching.length} project${matching.length === 1 ? "" : "s"}`;
   tableHead.hidden = !matching.length;
-  moreBtn.hidden = matching.length <= LIMIT;
-  moreBtn.textContent = state.showAll ? "Show fewer" : `Show all ${matching.length}`;
-  document.querySelectorAll("[data-role]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.role === state.role)));
-  document.querySelectorAll("[data-type]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.type === state.kind)));
+  roleDD.set(state.roles);
+  typeDD.set(state.kinds);
 }
 
 // ascii-reveal, stacked: one block at a time, top to bottom. A block waits for its image or video,
@@ -178,7 +156,7 @@ function decode(els) {
   stack(els);
 }
 // The first screen (header, claim, hero) is never hidden; the decode is spent on the work below it.
-const BLOCKS = ".work > .section-title, .card, .more-head, .table-head, .row, #more-toggle, .closing, .foot > div";
+const BLOCKS = ".more-head, .table-head, .row, .closing, .foot > div";
 // Below the fold, blocks join the stack as they scroll in, in page order.
 const io = new IntersectionObserver((entries) => {
   const shown = entries.filter((e) => e.isIntersecting).map((e) => e.target);
@@ -194,34 +172,31 @@ document.addEventListener("click", (e) => {
     render();
     const box = document.querySelector(`[data-id="${id}"]:not(button)`);
     document.querySelector(`.toggle[data-id="${id}"]`)?.focus({ preventScroll: true });
-    if (state.open) decode(box.classList.contains("card") ? [box.querySelector(".thumb"), box.querySelector(".details")] : [box.querySelector(".row-panel")]);
+    if (state.open) decode([box.querySelector(".row-panel")]);
     return;
   }
-  const pick = e.target.closest("[data-role], [data-type]");
-  if (!pick) return;
-  if (pick.dataset.type) state.kind = pick.dataset.type;
-  else {
-    state.role = pick.dataset.role;
-    state.picks = []; // an explicit switch beats ?show= from an old link
-    state.open = null;
-  }
-  state.showAll = false;
+});
+
+// Role also sets the intro, the line under the claim and the CV; both narrow the table.
+function filtered() {
+  state.open = null;
   writeQuery();
   render(); // swapped in place, never hidden again
+}
+const roleDD = asciiSelect(document.getElementById("dd-role"), {
+  label: "Role", allLabel: "All roles", reduce: reduceMotion,
+  options: ["hop", "tpm", "ops"].map((v) => ({ value: v, text: SHORT[v] })),
+  onChange: (v) => { state.roles = v; filtered(); },
+});
+const typeDD = asciiSelect(document.getElementById("dd-type"), {
+  label: "Type", allLabel: "All types", reduce: reduceMotion,
+  options: Object.entries(KIND).map(([value, text]) => ({ value, text })),
+  onChange: (v) => { state.kinds = v; filtered(); },
 });
 
-moreBtn.addEventListener("click", () => {
-  state.showAll = !state.showAll;
-  render();
-  if (state.showAll) decode(rowsEl.querySelectorAll(".row:nth-child(n+6)"));
-});
-
-// Hover previews (mouse only): a card plays its own thumbnail; a table row shows a small floating clip.
+// Hover previews (mouse only): a table row shows a small floating clip.
 if (matchMedia("(hover: hover)").matches && !reduceMotion) {
   document.addEventListener("mouseover", (e) => {
-    const card = e.target.closest(".card:not(.is-open)");
-    const thumb = card?.querySelector("video.media");
-    if (thumb && thumb.paused) thumb.play().catch(() => {});
     const row = e.target.closest(".row:not(.is-open)");
     const v = row && byId.get(row.dataset.id).visual;
     if (v && !row.querySelector(".peek"))
@@ -239,7 +214,6 @@ if (matchMedia("(hover: hover)").matches && !reduceMotion) {
       const el = e.target.closest(sel);
       return el && !el.contains(e.relatedTarget) ? el : null;
     };
-    left(".card")?.querySelector("video.media:not([autoplay])")?.pause();
     left(".row")?.querySelector(".peek")?.remove();
   });
 }
@@ -271,22 +245,35 @@ const pond = window.AsciiKoi.createPond({
   reduce: reduceMotion,
   // koiLight is the plain fish's body: a muted grey-green, so the school stays in the background
   palette: () => ({ water: "#0b1f25", ink: "#eee8dc", accent: "#e8784f", koiLight: "#6e7e7c", koiDark: "#3a3632", dark: true }),
-  // the koi fade under the claim's letters, which take on their colour instead (in pond pixels)
-  dim: () => {
-    const r = claimEl.getBoundingClientRect();
-    if (!r.width || r.bottom < 0) return null;
-    return { left: r.left * POND_SCALE, right: r.right * POND_SCALE, top: r.top * POND_SCALE, bottom: r.bottom * POND_SCALE };
-  },
+  // no dim box: the library fades koi under a whole rectangle, which reads as a dark block behind the claim;
+  // the letters' own glow is enough to keep them readable
 });
 const fit = () => pond.size(innerWidth * POND_SCALE, innerHeight * POND_SCALE);
 fit();
 pond.start(); // with reduce set, it draws one still frame
-// Same pond, different fish: every koi plain and muted, and one (the first, always in the pond) solid orange.
+// One fish: every koi plain and muted, except the first (always in the pond), which keeps its kohaku
+// markings (white with red saddles) in the library's bright scheme.
 // shortcut: reaches into the vendored pond's fish objects; if the library changes its markings model, move this into createPond.
 pond.fish.forEach((f, i) => {
-  f.colour = "course";
-  f.marks = i === 0 ? { red: [{ s: 0.38, v: 0, rs: 0.6, rv: 1 }], black: [] } : { red: [], black: [] };
+  if (i === 0) f.colour = "vermilion";
+  else {
+    f.colour = "course";
+    f.marks = { red: [], black: [] };
+  }
 });
+// Keep the kohaku koi on screen: the pond wraps a koi that swims off an edge, so when this one nears
+// an edge it is given a point near the middle to swim to (the library's own seek steering).
+const star = pond.fish[0];
+if (!reduceMotion)
+  setInterval(() => {
+    if (star.seekUntil > pond.time) return;
+    if (star.nx > 0.14 && star.nx < 0.86 && star.ny > 0.14 && star.ny < 0.86) return;
+    const w = innerWidth * POND_SCALE, h = innerHeight * POND_SCALE;
+    star.seekX = w * (0.3 + Math.random() * 0.4);
+    star.seekY = h * (0.3 + Math.random() * 0.4);
+    star.seekFrom = pond.time;
+    star.seekUntil = pond.time + 6;
+  }, 250);
 
 // The claim: three words-groups drawn in character cells; they wrap as the column narrows.
 const LINES = ["Three ponds.", "One", "fish."];
@@ -301,11 +288,13 @@ const claimSize = () => {
   const cw = Math.max(3, Math.round(px / 27));
   return { px: Math.round(px), cw, ch: Math.round(cw * 1.3), maxW: w };
 };
+const lineCanvases = [];
 const marks = LINES.map((text, i) => {
   const c = document.createElement("canvas");
   c.className = "claim-line";
   c.setAttribute("aria-hidden", "true");
   claimEl.append(c);
+  lineCanvases.push(c);
   if (!i) claimEl.insertAdjacentHTML("beforeend", `<i class="claim-br" aria-hidden="true"></i>`);
   return window.AsciiKoi.AsciiMark(c, () => {
     const z = claimSize();
@@ -324,13 +313,47 @@ function drawClaim(now) {
   lastDraw = now;
   marks.forEach((m) => m.draw(now / 1000));
 }
-buildClaim().then(() => requestAnimationFrame(drawClaim));
+// Koi blur only under the letters: each line gets a backdrop blur whose mask is a softened copy of its own letters.
+const VEIL_PAD = 18; // css px of soft edge around the letters
+const veils = lineCanvases.map(() => {
+  const v = document.createElement("div");
+  v.className = "claim-veil";
+  v.setAttribute("aria-hidden", "true");
+  claimEl.prepend(v);
+  return v;
+});
+function shapeVeils() {
+  lineCanvases.forEach((c, i) => {
+    const w = parseFloat(c.style.width), h = parseFloat(c.style.height);
+    if (!w || !c.width) return;
+    const s = 0.25, o = document.createElement("canvas"), P = VEIL_PAD;
+    o.width = Math.ceil((w + P * 2) * s);
+    o.height = Math.ceil((h + P * 2) * s);
+    const x = o.getContext("2d");
+    x.filter = "blur(3px)";
+    for (let k = 0; k < 3; k++) x.drawImage(c, P * s, P * s, w * s, h * s); // drawn three times to thicken the strokes
+    const url = `url(${o.toDataURL()})`;
+    Object.assign(veils[i].style, {
+      left: `${c.offsetLeft - P}px`, top: `${c.offsetTop - P}px`, width: `${w + P * 2}px`, height: `${h + P * 2}px`,
+      maskImage: url, webkitMaskImage: url, visibility: "visible",
+    });
+  });
+}
+// the letters settle in about 1.5 s after a build; the mask is taken once they have
+const veilAfterBuild = () => setTimeout(shapeVeils, reduceMotion ? 50 : 1800);
+buildClaim().then(() => {
+  requestAnimationFrame(drawClaim);
+  veilAfterBuild();
+});
 
 let resizeTimer = 0;
 addEventListener("resize", () => {
   fit();
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => buildClaim().then(() => reduceMotion && drawClaim(performance.now() + 1e5)), 120);
+  resizeTimer = setTimeout(() => buildClaim().then(() => {
+    if (reduceMotion) drawClaim(performance.now() + 1e5);
+    veilAfterBuild();
+  }), 120);
 });
 
 addEventListener("popstate", () => {

@@ -19,7 +19,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=84" />
+    <link rel="stylesheet" href="css/styles.css?v=98" />
   </head>
   <body>
     <canvas class="pond" id="pond" aria-hidden="true"></canvas>
@@ -42,61 +42,64 @@
       <!-- Deeper water: everything else sits on a blurred layer, so the koi under it read as further down. -->
       <div class="deep">
         <section class="hero">
-          <div class="hero-copy scrim">
-          <p class="sub">Product, code and operations: <em>usually separate hires.</em></p>
-          <p class="lede"><span id="lede-role" aria-live="polite">Co-founder of Honig Studios in Berlin, 2010 to 2026: sixteen years of games and apps, from first prototype to live ops.</span> Now building <a href="https://whether.games" target="_blank" rel="noopener noreferrer">whether.games</a>, which scores game pitch decks against each publisher’s criteria.</p>
-          <div class="actions" data-actions></div>
+          <div class="hero-copy">
+          <p class="sub scrim" id="sub-role" aria-live="polite">Product, code and operations: <em>usually separate hires.</em></p>
+          <p class="lede scrim"><span id="lede-role" aria-live="polite">Co-founder of Honig Studios in Berlin, 2010 to 2026: sixteen years of games and apps, from first prototype to live ops.</span> Now building <a href="https://whether.games" target="_blank" rel="noopener noreferrer">whether.games</a>, which scores game pitch decks against each publisher’s criteria.</p>
+          <div class="actions scrim" data-actions></div>
           </div>
 
-          <div class="hero-foot">
-            <div class="view scrim">
-              <span class="label" id="f-view">Viewing as</span>
-              <div class="seg" role="group" aria-labelledby="f-view">
-                <button type="button" data-role="all">All work</button>
-                <button type="button" data-role="hop">Head of Product</button>
-                <button type="button" data-role="tpm">Technical PM</button>
-                <button type="button" data-role="ops">Operations</button>
-              </div>
-            </div>
+          <ul class="facts scrim" id="facts">
+            <li><b data-count="18">18</b><span>years shipping software</span></li>
+            <li><b data-count="35">35</b><span>people on my team</span></li>
+            <li><b data-count="300" data-suffix="k">300k</b><span>players on a live game</span></li>
+            <li><b data-count="8">8</b><span>platforms at one launch</span></li>
+            <li><b data-count="5" data-prefix="€" data-suffix="M">€5M</b><span>funding for one product</span></li>
+            <li><b data-count="10" data-suffix="+">10+</b><span>funding programmes</span></li>
+            <li><b data-count="14">14</b><span>industry awards</span></li>
+          </ul>
 
-            <ul class="facts scrim" id="facts">
-              <li><b data-count="300" data-suffix="k">300k</b><span>players on a live game</span></li>
-              <li><b data-count="8">8</b><span>platforms at one launch</span></li>
-              <li><b data-count="5" data-prefix="€" data-suffix="M">€5M</b><span>funding for one product</span></li>
-              <li><b data-count="14">14</b><span>industry awards</span></li>
-            </ul>
+          <div class="career scrim">
+            <h2 class="sr">Career</h2>
+            <ol>
+              <li>
+                <p class="label">2008–2010</p>
+                <h3>Software engineer</h3>
+                <p>Interactive projects for clients like Cornelsen and Warner.</p>
+              </li>
+              <li>
+                <p class="label">2010–2026</p>
+                <h3>Co-founder, Honig Studios</h3>
+                <p>Our own games and apps, and client products for broadcasters, foundations, labels and publishers. Team grown from 4 to 35.</p>
+              </li>
+              <li>
+                <p class="label">2026–now</p>
+                <h3>Product lead, whether.games</h3>
+                <p>A B2B platform that scores game pitch decks against each publisher’s criteria. I designed, built and run it alone.</p>
+              </li>
+            </ol>
           </div>
         </section>
 
         <section class="work" id="work">
-          <h2 class="section-title scrim">Selected work</h2>
-          <div class="cards" id="cards"></div>
-
+          <h2 class="sr">Work</h2>
           <div class="more scrim" id="more">
             <div class="more-head">
-              <h3 class="more-title" id="more-count"></h3>
-              <div class="filter">
-                <span class="label" id="f-type">Type</span>
-                <div class="seg" role="group" aria-labelledby="f-type">
-                  <button type="button" data-type="all">All</button>
-                  <button type="button" data-type="game">Game</button>
-                  <button type="button" data-type="web">Web</button>
-                  <button type="button" data-type="app">App</button>
-                </div>
+              <h3 class="more-title" id="more-count" aria-live="polite"></h3>
+              <!-- Role also sets the intro, the line under the claim and the CV; both narrow the table. -->
+              <div class="filters">
+                <div id="dd-role"></div>
+                <div id="dd-type"></div>
               </div>
             </div>
             <div class="table-head label" id="table-head" aria-hidden="true"><span>Project</span><span>Type</span><span>Role</span><span>Partners</span><span>Outcome</span></div>
             <div id="rows"></div>
-            <button type="button" class="linkbtn" id="more-toggle" hidden></button>
           </div>
         </section>
 
         <section class="closing" aria-labelledby="closing-title">
-          <div class="scrim">
-            <h2 class="section-title" id="closing-title">Let’s talk</h2>
-            <p>Hiring for product, technical product or operations? Email me.</p>
-            <div class="actions" data-actions></div>
-          </div>
+          <h2 class="section-title scrim" id="closing-title">Let’s talk</h2>
+          <p class="scrim">Hiring for product, technical product or operations? Email me.</p>
+          <div class="actions scrim" data-actions></div>
         </section>
 
         <footer class="foot scrim">
@@ -114,8 +117,8 @@
       </div>
     </div>
 
-    <script src="js/data.js?v=98"></script>
+    <script src="js/data.js?v=101"></script>
     <script src="js/vendor/ascii-koi-pond.js"></script>
-    <script type="module" src="js/app.js?v=89"></script>
+    <script type="module" src="js/app.js?v=105"></script>
   </body>
 </html>

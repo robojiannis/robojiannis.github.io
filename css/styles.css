@@ -186,6 +186,21 @@ button {
   display: block;
 }
 
+/* Under each line, a blur of the pond in the shape of its letters (the mask is set from app.js) */
+.claim-veil {
+  position: absolute;
+  visibility: hidden; /* until app.js has set its mask; without one it would blur a whole rectangle */
+  z-index: -2;
+  pointer-events: none;
+  background: rgba(11, 31, 37, 0.35);
+  -webkit-backdrop-filter: blur(7px) brightness(0.8);
+  backdrop-filter: blur(7px) brightness(0.8);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
 /* AsciiMark adds a glow canvas behind each line; CSS blurs it */
 .mark-glow {
   position: absolute;
@@ -225,11 +240,11 @@ button {
   mask-composite: intersect;
 }
 
-.hero-copy,
-.view,
-.facts,
-.work > .section-title,
-.closing > .scrim {
+/* each patch hugs its own text, so the water beside a short line stays clear */
+.sub,
+.lede,
+.actions,
+.closing > * {
   width: fit-content;
   max-width: 100%;
 }
@@ -298,75 +313,145 @@ button {
   color: var(--pond);
 }
 
-/* Viewing as + facts: one quiet row under the hero copy */
-.hero-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--block) 48px;
-  margin-top: 56px;
-}
-
-.view,
-.filter {
+/* Role and type: two compact multiselects beside the project count */
+.filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 16px;
+  gap: 8px 20px;
 }
 
-/* Text controls: the active one is underlined; the same size everywhere */
-.seg {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 18px;
+/* Multiselect (js/ascii-select.js), drawn like the koi: character-cell tiles with a glyph pressed in */
+.dd {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.seg button,
-.linkbtn {
-  min-height: 44px;
+/* a koi cell: shaded from the light, its glyph in the water's colour */
+.k-tile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 20px;
+  border-radius: 2px;
+  background: rgba(238, 232, 220, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(238, 232, 220, 0.14);
+  color: var(--muted);
+  font: 700 12px/1 var(--mono);
+  transition: background-color 0.18s var(--ease), box-shadow 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.dd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
   padding: 0;
   border: 0;
   background: none;
-  font-size: 14px;
-  font-weight: 500;
+  color: var(--ink);
+  font: 500 14px var(--sans);
   cursor: pointer;
-  transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
+  transition: color 0.2s var(--ease);
 }
 
-.seg button {
-  color: var(--muted);
-  text-align: left;
-  white-space: nowrap;
-  text-decoration: underline 2px transparent;
-  text-underline-offset: 8px;
-}
-
-.seg button:hover {
-  color: var(--ink);
-}
-
-.seg button[aria-pressed="true"] {
-  color: var(--ink);
-  text-decoration-color: var(--accent);
-}
-
-.linkbtn {
-  color: var(--ink);
-  text-decoration: underline 1px var(--line-strong);
-  text-underline-offset: 4px;
-}
-
-.linkbtn:hover {
+.dd-trigger:hover,
+.dd-trigger[aria-expanded="true"] {
   color: var(--accent);
-  text-decoration-color: currentColor;
 }
 
-.facts {
+.dd-trigger:hover .dd-caret,
+.dd-trigger[aria-expanded="true"] .dd-caret {
+  background: linear-gradient(135deg, #8a9997, #6e7e7c);
+  box-shadow: none;
+  color: rgba(11, 31, 37, 0.55);
+}
+
+.dd-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 5;
+  min-width: 100%;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: rgba(8, 23, 27, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  outline: none;
+}
+
+.dd-right .dd-panel {
+  right: 0;
+  left: auto;
+}
+
+.dd-panel:focus-visible {
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 0 2px var(--accent);
+}
+
+.dd-opt {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 40px;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding-right: 6px;
+  color: var(--body);
+  font: 500 14px var(--sans);
+  cursor: pointer;
+  transition: color 0.15s var(--ease);
+}
+
+/* the row under the pointer: a plain grey koi tile */
+.dd-opt.is-active {
+  color: var(--ink);
+}
+
+.dd-opt.is-active .dd-box {
+  background: linear-gradient(135deg, #8a9997, #6e7e7c);
+  box-shadow: none;
+  color: rgba(11, 31, 37, 0.55);
+}
+
+/* ticked: a kohaku tile */
+.dd-opt.is-on {
+  color: var(--ink);
+}
+
+.dd-opt.is-on .dd-box {
+  background: linear-gradient(135deg, #f0906a, #d6502f);
+  box-shadow: none;
+  color: rgba(11, 31, 37, 0.5);
+}
+
+.k-tile.is-settling {
+  color: var(--ink);
+}
+
+/* labels rise out of deeper water: blurred and low, then clear */
+.dd-panel.is-rising .dd-text {
+  animation: dd-rise 0.36s var(--ease) var(--d, 0ms) backwards;
+}
+
+@keyframes dd-rise {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(4px);
+  }
+}
+
+/* Seven facts across the column */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 20px 24px;
+  margin-top: 56px;
 }
 
 .facts li {
@@ -384,30 +469,31 @@ button {
   color: var(--muted);
 }
 
-/* Selected work */
+/* Career: three stints, oldest first */
+.career ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--block) 40px;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career h3 {
+  margin: 2px 0 6px;
+  font: 400 var(--t-name) / 1.15 var(--serif);
+}
+
+.career p:not(.label) {
+  max-width: 38ch;
+  font-size: 14px;
+  color: var(--body);
+}
+
+/* Work */
 .work {
   padding-top: var(--section);
   scroll-margin-top: 16px;
-}
-
-.work > .section-title {
-  margin-bottom: var(--block);
-}
-
-/* Image-led: the media takes 7 of 12, the text sits beside it, centred */
-.card {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: var(--block) 40px;
-  align-items: center;
-  padding: 40px 0;
-  border-top: 1px solid var(--line);
-}
-
-/* Open: the card becomes a feature; the media runs full width above the text and details */
-.card.is-open {
-  grid-template-columns: 1fr;
-  align-items: start;
 }
 
 .media {
@@ -417,10 +503,6 @@ button {
   object-fit: cover;
   border-radius: 3px;
   background: var(--media-bg);
-}
-
-.card.is-open .media {
-  aspect-ratio: 16 / 8;
 }
 
 .tile {
@@ -434,43 +516,6 @@ button {
   margin: 0;
   font: 7px/9px var(--mono);
   color: var(--accent);
-}
-
-.card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-
-.card-title h3 {
-  font: 400 var(--t-card) / 1.1 var(--serif);
-}
-
-.card-meta {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.card-stat {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.card-stat b {
-  margin-right: 6px;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.card-role {
-  max-width: 46ch;
-  font-size: 16px;
-  color: var(--body);
-}
-
-.card .toggle {
-  align-self: flex-start;
 }
 
 .details {
@@ -516,9 +561,8 @@ button {
   color: var(--muted);
 }
 
-/* The archive: one table, five columns, shared by the head, the rows and an open row's panel */
+/* The table: five columns, shared by the head, the rows and an open row's panel */
 .more {
-  margin-top: var(--section);
   scroll-margin-top: 16px;
 }
 
@@ -605,10 +649,6 @@ button {
   color: var(--muted);
 }
 
-#more-toggle {
-  margin-top: 8px;
-}
-
 /* hover preview: floats above the row's right end, never takes clicks */
 .peek {
   position: absolute;
@@ -685,13 +725,9 @@ button {
     --t-title: 36px;
   }
 
-  .card,
-  .foot {
+  .foot,
+  .career ol {
     grid-template-columns: 1fr;
-  }
-
-  .card {
-    padding: 28px 0;
   }
 
   .details,
@@ -726,31 +762,10 @@ button {
     padding-top: 40px;
   }
 
-  .hero-foot {
-    margin-top: 40px;
-  }
-
-  /* four options in a 2×2 grid, so none is left alone on a line */
-  .view .seg {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: start;
-    gap: 0 24px;
-  }
-
-  .view .label {
-    flex-basis: 100%;
-  }
-
   .facts {
-    display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px 24px;
-  }
-
-  .filter {
-    flex-direction: column;
-    align-items: flex-start;
+    margin-top: 40px;
   }
 
   .table-head {
@@ -791,5 +806,9 @@ button {
   *,
   *::after {
     transition: none !important;
+  }
+
+  .dd-panel.is-rising .dd-text {
+    animation: none;
   }
 }
