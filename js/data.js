@@ -15,14 +15,14 @@ window.PORTFOLIO = {
       cv: { EN: "media/CVs/Sotiropoulos - Head of Product - CV (en).pdf", DE: "media/CVs/Sotiropoulos - Head of Product - CV (de).pdf" },
     },
     tpm: {
-      facts: [[18, "", "", "years building software products"], [10, "", "", "engineers managed directly"], [8, "", "", "platforms shipped in one launch"], [300, "", "K", "users on a backend I built for live ops"]],
-      sub: ["A technical PM", "who has also run product and operations."],
+      facts: [[18, "", "", "years building software products"], [10, "", "", "engineers managed directly"], [8, "", "", "platforms shipped in one launch"], [300, "", "K", "users on a backend I managed and scaled from prototype"]],
+      sub: ["A technical Product Manager", "who also leads product and runs operations."],
       lede: "Technical product manager who picks the stack and writes code when it helps. At Honig Studios I shipped games, apps and web platforms, built payments across three storefronts and cut release-to-test from days to hours.",
       cv: { EN: "media/CVs/Sotiropoulos - TPM - CV(en).pdf", DE: "media/CVs/Sotiropoulos - TPM -CV(de).pdf" },
     },
     ops: {
       facts: [[16, "", "", "years running a company"], [35, "", "", "people hired and led, from a team of 4"], [5, "€", "M", "managed for a single project"], [10, "", "+", "public funding programmes delivered"]],
-      sub: ["An operations lead", "who also builds the product."],
+      sub: ["An operations lead", "who also codes and leads the product."],
       lede: "Co-founder and managing director of Honig Studios for sixteen years, behind its games, apps and web platforms: budgets, contracts, payroll and hiring, a team grown from 4 to 35, and 10+ public funding programmes delivered.",
       cv: { EN: "media/CVs/Sotiropoulos - Operations - CV (en).pdf" },
     },
@@ -36,7 +36,7 @@ window.PORTFOLIO = {
       roles: ["tpm","hop"],
       kind: "web",
       outcome: "B2B AI platform, first accounts onboarded",
-      card: {"role": "I designed, built and run it alone. Developers submit a pitch and get a fit report against a publisher’s own criteria.", "impact": "First B2B accounts are onboarded and it processes hundreds of pitch submissions.", "did": "Product, the LLM evaluation pipeline on Vertex AI, the Next.js app on Google Cloud, payments, and the automation for outreach and onboarding.", "story": "Scores market fit, competition and presentation, so developers can fix the game and the pitch before a publisher says no.", "tile": "   ·  ~    ·   -   ~  ·\n       _.-~~-._      ·\n  ><(  · ~ ·  o )   ~\n ·     `-~~~-'    -\n   whether.games   ·  ~", "title": "Technical Lead"},
+      card: {"role": "I built and led the product in a small team of four. Developers submit a pitch and get a fit report against a publisher’s own criteria.", "impact": "First B2B accounts are onboarded and it processes hundreds of pitch submissions.", "did": "Product, the LLM evaluation pipeline on Vertex AI, the frontend and backend on GCP, payments, and the automation for outreach and onboarding.", "story": "Scores market fit, competition and presentation, so developers can fix the game and the pitch before a publisher says no.", "tile": "   ·  ~    ·   -   ~  ·\n       _.-~~-._      ·\n  ><(  · ~ ·  o )   ~\n ·     `-~~~-'    -\n   whether.games   ·  ~", "title": "Technical Lead"},
       roleLabel: "Product Lead & Engineer",
       years: "Jan 2026 – present",
       yearStart: 2026,
@@ -45,16 +45,17 @@ window.PORTFOLIO = {
       partners: [],
       team: "1",
       story:
-        "whether.games is a B2B AI platform that scores inbound pitch decks against each publisher’s investment criteria, giving developers an honest, data-backed read before the pitch goes out.\n\nA hybrid-RAG pipeline (Vertex AI, TypeScript, GCP, PostgreSQL) combines full-deck context, vector retrieval and live market data. Developers get the same read, so they can change the game and the pitch instead of guessing why it was a pass.",
+        "whether.games is a B2B AI platform that scores a game pitch deck against a publisher’s investment criteria. Developers get an honest, data-backed read before they send the pitch.\n\nA hybrid-RAG pipeline (Vertex AI, TypeScript, GCP, PostgreSQL) combines the full deck, vector retrieval and live market data. Every developer gets a consistent read, so they can change the game and the pitch instead of guessing why a publisher passed.",
       responsibilities:
         {
-        all: "I designed, built and launched the platform and run it in production, with automated alerting and latency checks. The first B2B accounts are onboarded and it now processes hundreds of submissions.",
-        tpm: "I built the platform myself and run it in production: the LLM evaluation pipeline on Vertex AI, the Next.js app on Google Cloud, payments, and the automation for outreach and onboarding, with automated alerting and latency checks.",
-        hop: "I designed the product and made the product decisions, from the fit report developers get against a publisher’s own criteria to the first B2B accounts. I also built it and run it in production. It now processes hundreds of submissions.",
+        all: "I led a team of four and built the product, including its automated alerting and latency checks.",
+        tpm: "I led a team of four and focused on the LLM evaluation pipeline on Vertex AI, the frontend and backend on GCP, payments, and the automation for outreach and onboarding. The product runs with automated alerting and latency checks.",
+        hop: "I designed the product and made the product decisions, from the fit report against a publisher’s own criteria to landing the first B2B accounts. I also built it and run it in production.",
       },
       scopeNote: null,
       partnersNote: null,
-      result:null,      awards: null,
+      result: "The first B2B accounts are onboarded, and the platform processes hundreds of pitch submissions.",
+      awards: null,
       visual: { kind: "image", src: "media/whether.jpg", pos: "left center" },
     },
     {
@@ -65,7 +66,7 @@ window.PORTFOLIO = {
       roles: ["hop","tpm","ops"],
       kind: "game",
       outcome: "300k registered users, €5M funding",
-      card: {"stat": "300k", "statLabel": "registered users, 10k peak daily players", "role": "Head of Product and technical product manager for a team of 35, directly managing 10 engineers.", "impact": "We competed with AAA games for the same players. A Twitch partnership, close work with the community and careful feature choices got us to 300,000 registered users.", "did": "Set the roadmap around engagement and retention. Built the LiveOps backend, a payment pipeline across three storefronts with fully automated reconciliation, and the CI/CD path. Ran business development, publishing and the BMWK and investor milestones behind €5M in funding.", "story": "A tactical card battler for short PvP matches, live from 2025 until August 2026."},
+      card: {"stat": "300k", "statLabel": "registered users, 10k peak daily players", "role": "Head of Product and technical product manager for a team of 35, directly managing 10 engineers.", "impact": "A Twitch partnership, close work with the community and careful feature choices got us to 300,000 registered users.", "did": "Set the roadmap around engagement and retention. Built the LiveOps backend, a payment pipeline across three storefronts with fully automated reconciliation, and the CI/CD path. Ran business development, publishing and the BMWK and investor milestones behind €5M in funding.", "story": "A tactical card battler for short PvP matches, live from 2025 until August 2026."},
       years: "2022–Aug 2026",
       yearStart: 2022,
       yearSort: 2026,
@@ -73,24 +74,24 @@ window.PORTFOLIO = {
       partners: ["BMWK", "equity investment"],
       team: "35",
       story:
-        "The Lost Glitches is a tactical card battler built for short PvP matches. Five free starter decks get you into the fight; the 5-slot battlefield and unlockable skills are where the depth sits if you want it.",
+        "The Lost Glitches is a tactical card battler for short PvP matches. Five free starter decks get you into the fight. The five-slot battlefield and unlockable skills add depth for players who want it.",
       responsibilities:
         {
-        all: "As product owner and technical product manager I coordinated ten engineers in a team of thirty-five. I directed the game, handled business development and publishing, and programmed the LiveOps backend — the stores, the economy, live operations, and streaming. I also owned the CI/CD path from local test through merge, build, and promotion onto staging and preview environments (Jenkins and custom scripting), including database updates and seed data so a test environment came up ready to play on Steam and Epic.",
-        tpm: "As Head of Product I coordinated engineering, art, game design, QA, marketing and business development, about 25 people in the product team plus 8 in business development, community and marketing. I set the technical contracts the team built against: a payment pipeline across the Xsolla web shop, our own marketplace, Steam, the game client and crypto, with signed webhooks and idempotent grants so nothing was granted twice. I wrote the load tests for full purchase flows, set up alerts on every failed transaction, and programmed the LiveOps backend. I also owned the CI/CD path from local test to staging and preview environments, with seed data so a test environment came up ready to play on Steam and Epic.",
-        ops: "As managing director and product owner I ran a 35-person team and directly managed ten engineers. I hired the team leads, who hired their own teams, and handled contracts and payroll. I ran business development and publishing and reported delivery milestones to BMWK every month, including drawdowns, and to our investors.",
-        hop: "As Head of Product I set the roadmap around engagement and retention. I directed the game across engineering, art, game design, QA and marketing, and ran business development and publishing, including the Twitch partnership. I redesigned the quest system from random daily tasks to personalised quests with difficulty ranges, tied to a seasonal cycle of tournaments, new cards and streams. I also built the LiveOps backend and the payment pipeline.",
+        all: "As product owner and technical product manager I coordinated ten engineers in a team of thirty-five. I directed the game, ran business development and publishing, and programmed the LiveOps backend: the stores, the economy, live operations and streaming. I also owned the CI/CD path from local test through merge and build to staging and preview environments (Jenkins and custom scripting). It included database updates and seed data, so a test environment came up ready to play on Steam and Epic.",
+        tpm: "As Head of Product I coordinated engineering, art, game design, QA, marketing and business development: about 25 people in the product team and 10 in business development, community and marketing. I set the technical contracts the team built against, including a payment pipeline across the Xsolla web shop, our own marketplace, Steam and Epic, with signed webhooks so nothing was granted twice. I wrote the load tests for full purchase flows, set up alerts on every failed transaction and programmed the LiveOps backend. I also owned the CI/CD path from local test to staging and preview environments, with seed data so a test environment came up ready to play on Steam and Epic.",
+        ops: "As managing director and product owner I ran a 35-person team and managed ten engineers directly. I hired the team leads, who hired their own teams, and handled contracts and payroll. I ran business development and publishing, and reported delivery milestones and drawdowns to BMWK every month and to our investors.",
+        hop: "As Head of Product I set the roadmap around engagement and retention. I directed the game across engineering, art, game design, QA and marketing, and ran business development and publishing, including the Twitch partnership. I replaced random daily quests with personalised quests with difficulty ranges, tied to a seasonal cycle of tournaments, new cards and streams. I also built the LiveOps backend and the payment pipeline.",
       },
       impact: {
-        all: "A live game with thirty-five of us. Development started in 2022, we released in 2025 and continued live ops until August 2026.\n\nWe were competing with AAA games for the same players. A strategic partnership with Twitch, listening to the community, and choosing which features to ship got us to 300,000 registered users, and a peak of 10,000 daily players.",
-        tpm: "Development started in 2022, we released in 2025 and ran live ops until August 2026. 300,000 registered users and a peak of 10,000 daily players. Purchases across all storefronts reconciled automatically.",
-        ops: "Development started in 2022, we released in 2025 and ran live ops until August 2026. Funded with BMWK money and equity investment, €5M in funding from publishing and public and private agreements. 300,000 registered users and a peak of 10,000 daily players.",
-        hop: "Development started in 2022, we released in 2025 and ran live ops until August 2026. We were competing with AAA games for the same players. 300,000 registered users and a peak of 10,000 daily players. €5M in funding from publishing and public and private agreements.",
+        all: "A live game built by a team of thirty-five. Development started in 2022, we released in 2025 and ran live ops until August 2026.\n\nA partnership with Twitch, listening to the community and careful choices about which features to ship got us to 300,000 registered users and a peak of 10,000 daily players.",
+        tpm: "Development started in 2022, we released in 2025 and ran live ops until August 2026. The game reached 300,000 registered users and a peak of 10,000 daily players. Purchases across all storefronts reconciled automatically.",
+        ops: "Development started in 2022, we released in 2025 and ran live ops until August 2026. Two BMWK grants and equity investment funded it: €5M from publishing and public and private agreements. The game reached 300,000 registered users and a peak of 10,000 daily players.",
+        hop: "Development started in 2022, we released in 2025 and ran live ops until August 2026. The game reached 300,000 registered users and a peak of 10,000 daily players, with €5M in funding from publishing and public and private agreements.",
       },
-      scopeNote: "A live game with thirty-five of us. Development started in 2022, we released in 2025 and continued live ops until August 2026.",
+      scopeNote: "A live game built by a team of thirty-five. Development started in 2022, we released in 2025 and ran live ops until August 2026.",
       partnersNote: "BMWK funded the production, along with equity investors.",
       result:
-        "We were competing with AAA games for the same players. A strategic partnership with Twitch, listening to the community, and choosing which features to ship got us to 300,000 registered users, and a peak of 10,000 daily players.",
+        "A partnership with Twitch, listening to the community and careful choices about which features to ship got us to 300,000 registered users and a peak of 10,000 daily players.",
       awards: null,
       visual: { kind: "video", src: "media/lost-glitches.mp4?v=2", poster: "media/lost-glitches.jpg?v=2" },
     },
@@ -110,13 +111,13 @@ window.PORTFOLIO = {
       partners: ["Kulturstiftung des Bundes", "Die Baupiloten"],
       team: null,
       story:
-        "You want to rethink a library — maybe even rebuild it — and you want the people who use it in the room. hochdrei – Visionenspiel is a browser game the Kulturstiftung des Bundes made for that: library teams, administrations, and citizens sit together and turn scattered wishes into one shared concept.\n\nYou book a slot, send a link, and meet in the browser for about two hours, webcam and microphone on. The game walks the group from rough ideas — how the place should look, what it should do, how it should feel — to a plan you can download and keep using. Desktop only; phones and tablets stay out.",
+        "You want to rethink a library, maybe even rebuild it, and you want the people who use it to share their thoughts. hochdrei – Visionenspiel is a browser application, supported by the Kulturstiftung des Bundes, where library teams, administrations and citizens sit together and turn scattered wishes into one shared concept.\n\nYou book a slot, send a link and meet in the browser for about two hours, with webcam and microphone on. The application walks the group from rough ideas about how the place should look, what it should do and how it should feel to a plan you can download and keep using.",
       responsibilities: {
-        all: "I was the product owner and technical product manager. I programmed the frontend and managed two other engineers who worked on the backend and the media server. I worked iteratively, with rapid prototypes, so the tool could change based on user feedback.",
-        tpm: "I was the technical product manager. I programmed the frontend and managed two other engineers who worked on the backend and the media server. I worked iteratively, with rapid prototypes, so the tool could change based on user feedback.",
+        all: "I was product owner and technical product manager. I programmed the frontend and managed two engineers who built the backend and the media server. We worked in rapid prototypes and changed the application based on user feedback.",
+        tpm: "I was the technical product manager. I programmed the frontend and managed two engineers who built the backend and the media server. We worked in rapid prototypes and changed the tool based on user feedback.",
       },
       scopeNote:
-        "We spent a year and a half developing and testing it. The partner libraries we worked with asked for an intentionally simple design — they wanted the focus on the conversation and the ideation, not the interface. It launched on 24 October 2022, the German Day of Libraries.\n\nLibraries across Germany use the page as a foundation for their workshops.",
+        "Development and testing took a year and a half. The partner libraries asked for an intentionally simple design, so the focus stays on the conversation and the ideas, not the interface. It launched on 24 October 2022, the German Day of Libraries.\n\nLibraries across Germany use it as the basis for their workshops.",
       partnersNote:
         "The Kulturstiftung des Bundes commissioned it. Die Baupiloten BDA, with Prof. Dr. Susanne Hofmann, did idea and concept.",
       result: null,
@@ -139,9 +140,9 @@ window.PORTFOLIO = {
       partners: ["Migration Matters", "CERC Migration"],
       team: null,
       story:
-        "Twelve short portraits of people living between countries during Covid, each paired with a scholar’s video and a policy brief. Recorded in the summer of 2021. From a Chilean tutor in Oakland to a Senegalese street seller in Bilbao, the platform puts voices that were missing from the debate next to the analysis that might change the conditions around them.\n\nThe people in the films took part in making their own stories, from start to finish.",
+        "Twelve short portraits of people living between countries during Covid, each paired with a scholar’s video and a policy brief. Recorded in the summer of 2021. From a Chilean tutor in Oakland to a Senegalese street seller in Bilbao, the platform puts voices that were missing from the debate next to the analysis that might change their conditions.\n\nThe people in the films took part in making their own stories, from start to finish.",
       responsibilities:
-        "I was the software engineer and I programmed the platform.",
+        "I was the software engineer and programmed the platform.",
       scopeNote: "A social documentary platform, made in 2021.",
       partnersNote:
         "It was produced by CERC Migration at Toronto Metropolitan University and Migration Matters in Berlin.",
@@ -157,7 +158,7 @@ window.PORTFOLIO = {
       roles: ["tpm","hop"],
       kind: "app",
       outcome: "Children’s audiobook app; catalogue listens grew after launch",
-      card: {"impact": "The recommendation engine made new audiobooks easy to find, so families listened longer and Sony’s catalogue listens grew.", "did": "Product owner and technical product manager, coordinating four engineers from first idea to after launch with Sony’s Head of New Business. I built the backend APIs, the Spotify, Apple Music, Deezer and Napster connections, and the recommendation algorithms.", "story": "A children’s audiobook app that connects to Spotify or Apple Music and recommends stories by age and interest, behind a parental gate."},
+      card: {"impact": "The recommendation engine made new audiobooks easy to find, so families listened longer and Sony’s catalogue listens grew.", "did": "Product owner and technical product manager, coordinating four engineers from first idea to after launch with Sony’s Head of New Business. I built the backend APIs, the streaming connections, and the recommendation algorithms.", "story": "A children’s audiobook app that connects to Spotify or Apple Music and recommends stories by age and interest, behind a parental gate."},
       years: "2017–2020",
       yearStart: 2017,
       yearSort: 2020,
@@ -165,17 +166,17 @@ window.PORTFOLIO = {
       partners: ["Sony Music"],
       team: "8",
       story:
-        "Ooigo is a children’s audiobook app we built for Sony Music. It connects to Spotify or Apple Music and recommends stories by age and interest. The app remembers favourite series, continues where listening stopped, and suggests series that fit the child’s profile.\n\nChildren can search for series and episodes; if a result leaves the preset profile, a parental gate kicks in.",
+        "Ooigo is an audiobook app we built for Sony Music. It connects to streaming services and recommends stories by age and interest. It remembers favourite series, picks up where listening stopped and suggests series that fit the user's profile.\n\nUsers can search for series and episodes. If a result falls outside the preset profile, a parental gate appears.",
       responsibilities:
         {
-        all: "As product owner and technical product manager I coordinated four other engineers from the first idea through after launch, and I sat with Sony’s Head of New Business the whole way. I built the backend APIs, streaming (Spotify, Apple Music, Deezer, Napster) connections, and the recommendation algorithms.",
-        tpm: "As technical product manager I coordinated four other engineers from the first idea through after launch. I built the backend APIs, the streaming connections (Spotify, Apple Music, Deezer, Napster) and the recommendation algorithms.",
-        hop: "As Head of Product I took Ooigo from the first idea through after launch, with four other engineers, and I sat with Sony’s Head of New Business the whole way. I also built the backend APIs, the streaming connections (Spotify, Apple Music, Deezer, Napster) and the recommendation algorithms.",
+        all: "As product owner and technical product manager I coordinated four other engineers from the first idea through launch and beyond, and worked alongside Sony’s Head of New Business the whole way. I built the backend APIs, the streaming connections (Spotify, Apple Music, Deezer, Napster) and the recommendation algorithms.",
+        tpm: "As technical product manager I coordinated four other engineers from the first idea through launch and beyond. I built the backend APIs, the streaming connections (Spotify, Apple Music, Deezer, Napster) and the recommendation algorithms.",
+        hop: "As Head of Product I took Ooigo from the first idea through launch and beyond, with four other engineers, and worked alongside Sony’s Head of New Business the whole way. I also built the backend APIs, the streaming connections (Spotify, Apple Music, Deezer, Napster) and the recommendation algorithms.",
       },
-      scopeNote: "A live product with eight of us, from 2017 to 2020.",
+      scopeNote: "A live product built by a team of eight, from 2017 to 2020.",
       partnersNote: "Sony Music was the partner.",
       result:
-        "The recommendation engine made new audiobooks discoverable, so kids and families spent more time listening and Sony's catalogue listens grew.",
+        "The recommendation engine made new audiobooks discoverable, so users spent more time listening and Sony's catalogue listens grew.",
       awards: null,
       press: [
         {
@@ -199,7 +200,7 @@ window.PORTFOLIO = {
       roles: ["tpm","hop","ops"],
       kind: "web",
       outcome: "Platform and workbook so teachers can bring art methods into class",
-      card: {"impact": "Workshops with teachers and artists produced the platform and a workbook teachers use to run the methods in their own classes.", "did": "Product owner and engineer. I led a team of five, coordinated six partner teams from schools, education and art, and owned the concept and the code.", "story": "The record of three years of five art groups working in schools. Made with Mutik, funded by Stiftung Mercator.", "stat": "6", "statLabel": "partner teams from schools, education and art", "role": "Product owner and engineer. I led a team of five and owned the concept and the code."},
+      card: {"impact": "Workshops with teachers and artists produced the platform and a workbook teachers use to run the methods in their own classes.", "did": "Head of Product and engineer. I led a team of five, coordinated six partner teams from schools, education and art, and owned the concept and the code.", "story": "The record of three years of five art groups working in schools. Made with Mutik, funded by Stiftung Mercator.", "stat": "6", "statLabel": "partner teams from schools, education and art", "role": "Product owner and engineer. I led a team of five and owned the concept and the code."},
       years: "2018–2019",
       yearStart: 2018,
       yearSort: 2019,
@@ -207,15 +208,15 @@ window.PORTFOLIO = {
       partners: ["Mutik", "Stiftung Mercator"],
       team: "5",
       story:
-        "Make more art at school. Art and creative thinking are fundamental building blocks of a child’s education, but bringing the artistic method into schools is a complicated task. For three years, five art groups — fine arts, literature, music, dance and theater — worked with schools to develop formats and methods for qualitative art in the classroom.\n\nKunstlabore is the online platform documenting that work, made to inspire educators and artists to work together.",
+        "Make more art at school. Art and creative thinking are basic building blocks of a child’s education, but bringing the artistic method into schools is complicated. For three years, five art groups (fine arts, literature, music, dance and theater) worked with schools to develop formats and methods for teaching art in the classroom.\n\nKunstlabore is the online platform that documents that work and invites educators and artists to work together.",
       responsibilities: {
-        all: "As product owner and software engineer I led a team of five and coordinated six other teams from schools, education, and art — people who were not tech-savvy. I owned the digital concept and the code, and ran workshops and iterations with those partners until educators could use the site and a workbook to carry the methods into their own classrooms.",
-        tpm: "As product owner and software engineer I owned the digital concept and the code, with a team of five. I ran workshops and iterations with six partner teams from schools, education and art until educators could use the site and a workbook in their own classrooms.",
-        hop: "As product owner I led a team of five and coordinated six partner teams from schools, education and art, people who were not tech-savvy. I owned the concept, ran the workshops and iterations, and shipped a site and a workbook teachers use to carry the methods into their own classes.",
-        ops: "I led a team of five and coordinated six partner teams from schools, education and art, people who were not tech-savvy. I owned the budget, the time allocation, the roadmap with prototypes and iterations, and planned and ran the workshops with them, together with Mutik, until educators could use the site and a workbook in their own classrooms.",
+        all: "As head of product and software engineer I led a team of five and coordinated six partner teams from schools, education and art, none of them tech-savvy. I owned the digital concept and the code, and ran workshops and iterations with those partners until educators could use the site and a workbook to take the methods into their own classrooms.",
+        tpm: "As Technical Product Manager I owned the digital concept and the code, with a team of five. I ran workshops and iterations with six partner teams from schools, education and art until educators could use the site and a workbook in their own classrooms.",
+        hop: "As Head of Product I led a team of five and coordinated six partner teams from schools, education and art, none of them tech-savvy. I owned the concept, ran the workshops and iterations, and shipped a site and a workbook that teachers use to take the methods into their own classes.",
+        ops: "I led a team of five and coordinated six partner teams from schools, education and art, none of them tech-savvy. I owned the budget, the time allocation and the roadmap of prototypes and iterations, and planned and ran the workshops with Mutik until educators could use the site and a workbook in their own classrooms.",
       },
       scopeNote:
-        "An arts-education platform with five of us, from 2018 to 2019. Multiple workshops and iterations led to a workbook so teachers across the country could replicate the methods for teaching art in schools.",
+        "An arts-education platform built by a team of five, from 2018 to 2019. Workshops and iterations led to a workbook that lets teachers across the country replicate the methods for teaching art in schools.",
       partnersNote:
         "We made this with Mutik GmbH. Stiftung Mercator funded the programme.",
       result: null,
@@ -230,7 +231,7 @@ window.PORTFOLIO = {
       roles: ["hop","ops"],
       kind: "game",
       outcome: "8 platforms with THQ Nordic, Gamescom Best Indie",
-      card: {"stat": "8", "statLabel": "platforms at launch, published by THQ Nordic", "role": "Product owner and technical product manager for a team of 16, coordinating 6 engineers.", "impact": "Released in 2020 on eight platforms at once, published by THQ Nordic.", "did": "Owned business development and funding with Medienboard and Nordmedia, and the release-to-test CI/CD loop across Steam, Epic, GOG, Switch, Xbox, PlayStation and Stadia, cutting it from days to hours.", "story": "A spaghetti-western stealth game: a boy escapes a monastery to find his mother."},
+      card: {"stat": "8", "statLabel": "platforms at launch, published by THQ Nordic Mobile", "role": "Head of Product and technical product manager for a team of 16, coordinating 6 engineers.", "impact": "Released in 2020 on eight platforms at once, published by THQ Nordic Mobile.", "did": "Owned business development and funding with Medienboard and Nordmedia, and the release-to-test CI/CD loop across Steam, Epic, GOG, Switch, Xbox, PlayStation and Stadia, cutting it from days to hours.", "story": "A spaghetti-western stealth game: a boy escapes a monastery to find his mother."},
       years: "from 2016 · released 2020",
       yearStart: 2016,
       yearSort: 2020,
@@ -238,19 +239,19 @@ window.PORTFOLIO = {
       partners: ["THQ Nordic Mobile", "Medienboard", "Nordmedia"],
       team: "16",
       story:
-        "El Hijo is a spaghetti western, an indie stealth game set in a mythical place that resembles the American west as we know it from Sergio Leone: gangs of outlaws, shady saloons, and desert landscapes, all served with a helping of sarcasm and irony. The journey begins when a farmer and her son El Hijo are attacked by bandits who raze their farm. The mother, confronted with a difficult choice, leaves El Hijo with a group of old monks at a secluded monastery. El Hijo decides the monastic life is not for him, and he escapes.\n\nYou sneak through three environments — a remote monastery, a harsh stretch of desert, and a frontier town rife with crime — and in each one El Hijo has to contend with different opponents. Progress means combining stealth and puzzle-solving into a mischievous master plan, and the further he goes, the more complex those combinations become.",
+        "El Hijo is an indie stealth game and a spaghetti western, set in a mythical place that resembles the American west as we know it from Sergio Leone: gangs of outlaws, shady saloons and desert landscapes, served with a helping of sarcasm and irony. The story starts when bandits raze a farm and attack a farmer and her son, El Hijo. The mother faces a difficult choice and leaves El Hijo with a group of old monks at a secluded monastery. El Hijo decides monastic life is not for him and escapes.\n\nYou sneak through three environments, a remote monastery, a harsh stretch of desert and a frontier town rife with crime, and in each one El Hijo faces different opponents. You combine stealth and puzzle-solving into a mischievous master plan, and the further he goes, the more complex the combinations get.",
       responsibilities:
         {
-        all: "As product owner and technical product manager I coordinated six engineers from first concept through launch and beyond, and owned business development and funding. I also owned the release-to-test CI/CD loop across Steam, Epic, GOG, Switch, Xbox, PlayStation, Apple TV, and Google Stadia (Jenkins and custom scripting), and brought that time down from days to a few hours.",
-        ops: "As product owner I led six engineers from first concept through launch and beyond, and owned business development and funding with Medienboard and Nordmedia. I worked with THQ Nordic Mobile (HandyGames) as publisher across eight platform releases.",
-        hop: "As Head of Product I took El Hijo from first concept through launch and beyond. I owned the product with a team of six engineers, business development and funding, and the publishing partnership with THQ Nordic Mobile, and I built the release pipeline that got it onto eight platforms.",
+        all: "As Head of Product and technical product manager I coordinated six engineers from first concept through launch and beyond, and owned business development and funding. I also owned the release-to-test CI/CD loop across Steam, Epic, GOG, Switch, Xbox, PlayStation, Apple TV and Google Stadia (Jenkins and custom scripting) and cut it from days to a few hours.",
+        ops: "As Head of Product I led six engineers from first concept through launch and beyond, and owned business development and funding with Medienboard and Nordmedia. I worked with THQ Nordic Mobile (HandyGames), our publisher, across eight platform releases.",
+        hop: "As Head of Product I took El Hijo from first concept through launch and beyond. I owned the product with a team of six engineers, business development and funding, and the publishing partnership with THQ Nordic Mobile. I built the release pipeline that got it onto eight platforms.",
       },
       impact: {
-        all: "A console, streaming, and PC game with sixteen of us, from 2016 until it released in 2020.\n\nIt took Gamescom 2019 Best Indie Game, the Deutscher Computerspielpreis 2021 for best Family Game, and Apple TV Game of the Year 2022.",
-        ops: "From 2016 to its release on December 3, 2020. Published by THQ Nordic Mobile, with additional funding from Medienboard and Nordmedia. Gamescom 2019 Best Indie Game, Deutscher Computerspielpreis 2021.",
-        hop: "Released on December 3, 2020 on eight platforms: Steam, Epic, GOG, Switch, Xbox, PlayStation, Stadia and Apple TV. Gamescom 2019 Best Indie Game, Deutscher Computerspielpreis 2021, Apple TV Game of the Year 2022.",
+        all: "A console, streaming and PC game built by a team of sixteen, from 2016 until its release in 2020.\n\nIt won Gamescom 2019 Best Indie Game, the Deutscher Computerspielpreis 2021 for best Family Game and Apple TV Game of the Year 2022.",
+        ops: "From 2016 to its release on December 3, 2020. THQ Nordic Mobile published it, with additional funding from Medienboard and Nordmedia. It won Gamescom 2019 Best Indie Game and the Deutscher Computerspielpreis 2021.",
+        hop: "Released on December 3, 2020 on eight platforms: Steam, Epic, GOG, Switch, Xbox, PlayStation, Stadia and Apple TV. It won Gamescom 2019 Best Indie Game, the Deutscher Computerspielpreis 2021 and Apple TV Game of the Year 2022.",
       },
-      scopeNote: "A console, streaming, and PC game with sixteen of us, from 2016 until it released in 2020.",
+      scopeNote: "A console, streaming and PC game built by a team of sixteen, from 2016 until its release in 2020.",
       partnersNote: "THQ Nordic Mobile published it, with additional funding from Medienboard and Nordmedia.",
       result: null,
       awards:
@@ -291,7 +292,7 @@ window.PORTFOLIO = {
       roles: ["hop","ops"],
       kind: "app",
       outcome: "Film companion app, Medienboard funding secured",
-      card: {"impact": "Shipped on iOS and Android with Medienboard funding.", "did": "Product owner for a team of twelve. I scoped the app from the film’s 3D world, coordinated delivery with the film partners and secured the funding.", "story": "A Unity companion app for the 3D cinema film about a sparrow who thinks he is a stork. Made with Knudsen & Streuber."},
+      card: {"impact": "Shipped on iOS and Android with Medienboard funding.", "did": "Head of Product for a team of twelve. I scoped the app from the film’s 3D world, coordinated delivery with the film partners and secured the funding.", "story": "A Unity companion app for the 3D cinema film about a sparrow who thinks he is a stork. Made with Knudsen & Streuber."},
       years: "2017",
       yearStart: 2017,
       yearSort: 2017,
@@ -299,16 +300,16 @@ window.PORTFOLIO = {
       partners: ["Knudsen & Streuber", "Medienboard"],
       team: "12",
       story:
-        "Richard is a little sparrow who is convinced he is a stork. The 3D cinema film follows him, Olga, Kiki, and a flock of pigeons. The companion app puts those same characters on iOS and Android — games and playful features, built in Unity from the film’s 3D world.",
+        "Richard is a little sparrow who is convinced he is a stork. The 3D cinema film follows him, Olga, Kiki and a flock of pigeons. The companion app puts those characters on iOS and Android, with games and playful features built in Unity from the film’s 3D world.",
       responsibilities: {
-        all: "As product owner I led a team of twelve. I owned production and funding of the companion app — scoping the mobile experience from the cinema world, coordinating delivery on iOS and Android with the film partners, and securing Medienboard funding — while programming and game design sat with others on the team.",
-        hop: "As product owner I led a team of twelve and scoped the mobile experience from the cinema world, then delivered it on iOS and Android with the film partners.",
-        ops: "As product owner I led a team of twelve. I owned production and funding of the companion app, coordinated delivery on iOS and Android with the film partners, and secured the Medienboard funding.",
+        all: "As Head of Product I led a team of twelve. I owned production and funding of the companion app: I scoped the mobile experience from the cinema world, coordinated delivery on iOS and Android with the film partners and secured the Medienboard funding.",
+        hop: "As Head of Product I led a team of twelve and scoped the mobile experience from the cinema world, then delivered it on iOS and Android with the film partners.",
+        ops: "I led a team of twelve during development. I owned production and funding of the companion app, coordinated delivery on iOS and Android with the film partners and secured the Medienboard funding.",
       },
-      scopeNote: "A 3D Unity game app — cinema assets cut down for phones — with twelve of us, in 2017.",
+      scopeNote: "A 3D Unity game app, with the cinema assets cut down for phones, built by a team of twelve in 2017.",
       partnersNote:
         "We made this with Knudsen & Streuber Medienmanufaktur, with funding from Medienboard.",
-      result: null,
+      result: "It shipped on iOS and Android with Medienboard funding.",
       awards: null,
       visual: { kind: "image", src: "media/richard-the-stork.jpg?v=3" },
     },
@@ -328,10 +329,10 @@ window.PORTFOLIO = {
       partners: ["Fox and Sheep"],
       team: "6",
       story:
-        "Fox and Sheep Movie Studio gives you the chance to create a birthday film for granny, explain something complicated in an easy way, or finally put the stories in your head on screen. You can bring in characters from Little Fox Music Box and Nighty Night, dress the film with effects, and make it yours with an opening and a closing.",
+        "Fox and Sheep Movie Studio lets you make a birthday film for granny, explain something complicated in an easy way, or finally put the stories in your head on screen. You can bring in characters from Little Fox Music Box and Nighty Night, add effects and make the film yours with an opening and a closing.",
       responsibilities:
-      "As product owner I led a team of six and sat with Fox and Sheep while the preschool movie-maker app came together — keeping the licensed characters, effects, and delivery path clear with the client while programming and UI sat with others on the team.",
-      scopeNote: "A licensed kids app with six of us, in 2017.",
+      "As Head of Product I led a team of six and worked alongside Fox and Sheep while the preschool movie-maker app came together. I kept the licensed characters, effects and delivery path clear with the client. Programming and UI sat with others on the team.",
+      scopeNote: "A licensed kids app built by a team of six in 2017.",
       partnersNote: "We made this with Fox and Sheep.",
       result: null,
       awards: null,
@@ -359,10 +360,10 @@ window.PORTFOLIO = {
       partners: ["HABA", "Fox and Sheep"],
       team: "5",
       story:
-        "What a lovely fruit garden — the fruit looks ripe and juicy — but Theo the Raven, the cheeky thief, wants to swipe it. He will try every trick to distract you and get the fruit from your basket. Only a quick harvest of cherries, apples, pears and plums keeps the raven from snatching them.\n\nThe child plays directly against Theo. When it is his turn he creeps a little closer, or starts one of many mini-games, which loosens the course of play and creates little surprises. This mobile version was made for the thirtieth anniversary of HABA’s classic board game Orchard, inviting children to play and learn about fruit and colours, in seventeen languages.",
+        "What a lovely fruit garden. The fruit looks ripe and juicy, but Theo the Raven, the cheeky thief, wants to swipe it. He tries every trick to distract you and get the fruit from your basket. Only a quick harvest of cherries, apples, pears and plums keeps him from snatching them.\n\nThe child plays directly against Theo. On his turn he creeps a little closer or starts one of many mini-games, which loosen up the game and add little surprises. This mobile version was made for the thirtieth anniversary of HABA’s classic board game Orchard. It invites children to play and learn about fruit and colours, in seventeen languages.",
       responsibilities:
-        "As product owner I led a team of five on the digital version of HABA’s Orchard. I ran production management with Fox and Sheep and HABA for the thirtieth-anniversary mobile release — including delivery in seventeen languages — while programming and art sat with others on the team.",
-      scopeNote: "A licensed board-game app with five of us, in 2016.",
+        "As Head of Product I led a team of five on the digital version of HABA’s Orchard. I ran production with Fox and Sheep and HABA for the thirtieth-anniversary mobile release, including delivery in seventeen languages. Programming and art sat with others on the team.",
+      scopeNote: "A licensed board-game app built by a team of five in 2016.",
       partnersNote: "HABA and Fox and Sheep were the partners.",
       result: null,
       awards: null,
@@ -403,15 +404,15 @@ window.PORTFOLIO = {
       story:
         "On a perfectly normal, totally magical hill stands a very special apple tree, full of confetti blossom, autumn leaves and rosy apples all at the same time. Beneath the apple tree lives a very small and very curious young snail called Milli. She is the only snail on Apple-Tree Hill, and when we first meet her she is not sure what it means to be a snail. She is very slow, she knows that much.\n\nBut Milli is also inquisitive, and it is her constant need to understand the world around her that fuels her adventures. When she sees Harry the Stag Beetle’s magnificent antlers, she doesn’t think “oh, that’s interesting.” She thinks: I wonder what it would be like to have antlers like that? And thus another adventure begins.",
       responsibilities: {
-        all: "As product owner and software engineer I led a team of six. I programmed the app, handled business development and funding, and published it on the iOS and Android stores.",
-        tpm: "As software engineer and product owner I programmed the app and published it on the iOS and Android stores, with a team of six.",
-        hop: "As product owner I led a team of six and took Milli from the original idea to the iOS and Android stores. I programmed the app and handled business development and funding.",
-        ops: "As product owner I led a team of six. I brought the app to festivals, negotiated with publishers, won two funding applications, built roadmaps with marketing and stayed on top of the budget. The efforts ended in selling the distribution rights to mixtvision, and I published the app on iOS and Android.",
+        all: "As Head of Product and software engineer I led a team of six. I programmed the app, handled business development and funding and published it on the iOS and Android stores.",
+        tpm: "As software engineer and Head of Product I programmed the app and published it on the iOS and Android stores, with a team of six.",
+        hop: "I led a team of six and took Milli from the original idea to the iOS and Android stores. I programmed the app and handled business development and funding.",
+        ops: "I led a team of six, took the app to festivals, negotiated with publishers, won two funding applications, built roadmaps with marketing and kept the budget on track. That work ended in the sale of the distribution rights to mixtvision. The app was published on iOS and Android.",
       },
       scopeNote: {
-        all: "An original children’s app with six of us, from 2014 to 2015. I coordinated the efforts that resulted in selling the distribution rights to a major publisher.",
-        tpm: "An original children’s app with six of us, from 2014 to 2015.",
-        ops: "An original children’s app with six of us, from 2014 to 2015. The distribution rights were sold to mixtvision.",
+        all: "An original children’s app built by a team of six, from 2014 to 2015. I coordinated the work that ended in the sale of the distribution rights to a major publisher.",
+        tpm: "An original children’s app built by a team of six, from 2014 to 2015.",
+        ops: "An original children’s app built by a team of six, from 2014 to 2015. The distribution rights were sold to mixtvision.",
       },
       partnersNote: "Medienboard and MFG funded it.",
       result: null,
@@ -462,10 +463,10 @@ window.PORTFOLIO = {
       partners: ["ARTE Future", "MIZ Babelsberg", "Rudolf Augstein Stiftung"],
       team: "5",
       story:
-        "Atterwasch is a web-documentary about the German village of the same name, under pressure to make way for a brown-coal open-cast mine, even though the village exemplifies Germany’s energy transition. Over a year, from 2013 to 2014, it follows the uncertainty the residents were living with. With interactive parallax scrolling, it takes a detailed inventory of the mining area of Lower Brandenburg, and unfolds the fate of a region and its inhabitants between relocation and home, unemployment and large corporations, conservation and energy policy — a black-and-white footprint of a village that will soon be history.",
+        "Atterwasch is a web documentary about the German village of the same name, which faces being cleared for a brown-coal open-cast mine even though it stands for Germany’s energy transition. Over a year, from 2013 to 2014, it follows the uncertainty the residents lived with. Interactive parallax scrolling takes an inventory of the mining area in Lower Brandenburg and unfolds the fate of a region and its people, caught between relocation and home, unemployment and large corporations, conservation and energy policy. It is a black-and-white footprint of a village that will soon be history.",
       responsibilities:
-        "As software engineer I worked with a team of five. I programmed the site and shaped the UX, so you could set your own pace through the village. I helped coordinate the project with the partners and the team as well as the integration with the other media partners.",
-      scopeNote: "A public-media web-documentary with five of us, from 2013 to 2014.",
+        "As software engineer I worked in a team of five. I programmed the site and shaped the UX so that readers set their own pace through the village. I helped coordinate the project with the partners and the team, and the integration with the other media partners.",
+      scopeNote: "A public-media web documentary built by a team of five, from 2013 to 2014.",
       partnersNote: "We made this with ARTE Future, MIZ Babelsberg, and the Rudolf Augstein Stiftung.",
       result: null,
       awards: "It picked up a Lovie Award, a Lead Award, Communication Arts, and an Awwwards.",
@@ -498,9 +499,9 @@ window.PORTFOLIO = {
       partners: ["Red Cross", "Helios Design Labs"],
       team: "5",
       story:
-        "An interactive web-documentary built around forty-two short pieces — photo and video essays, interviews, games and quizzes — in eleven languages. Viewers were invited to contribute their own resilience stories, and the campaign lived across web, mobile, social and live events.",
-      responsibilities: "I was the software engineer — I programmed the mini-games inside it and helped coordinate the project with the partners and the team as well as the integration with the other media partners.",
-      scopeNote: "A humanitarian web-documentary with five of us, in 2014.",
+        "An interactive web documentary built around forty-two short pieces in eleven languages: photo and video essays, interviews, games and quizzes. Viewers could contribute their own resilience stories, and the campaign ran across web, mobile, social and live events.",
+      responsibilities: "I was the software engineer. I programmed the mini-games and helped coordinate the project with the partners and the team, and the integration with the other media partners.",
+      scopeNote: "A humanitarian web documentary built by a team of five in 2014.",
       partnersNote:
         "The Red Cross — the International Federation of Red Cross and Red Crescent Societies — commissioned it; Helios Design Labs produced it with us.",
       result: "The campaign reached more than 9.3 million people in less than two months in 2014.",
@@ -528,14 +529,14 @@ window.PORTFOLIO = {
       partners: ["Kloos & Co.", "Golden Girls Filmproduktion", "Medienboard"],
       team: "6",
       story:
-        "A companion app to a feature documentary about creative nonviolent activism: a practical guide and information hub connected to the film and the site. The app was built around user-generated content — people could contribute their own material, so the project kept growing beyond the film.",
+        "A companion app to a feature documentary about creative nonviolent activism. It works as a practical guide and information hub connected to the film and the site. The app was built around user-generated content: people contributed their own material, so the project kept growing beyond the film.",
       responsibilities:
-        "I was the software engineer — I programmed the app and built the backend to screen, curate, and highlight user-generated content, and to connect it to the film.",
-      scopeNote: "A documentary companion with six of us, in 2014.",
+        "I was the software engineer. I programmed the app and built the backend that screens, curates and highlights user-generated content and connects it to the film.",
+      scopeNote: "A documentary companion app built by a team of six in 2014.",
       partnersNote:
         "Kloos & Co. and Golden Girls Filmproduktion were the partners. Medienboard funded it.",
       result:
-        "People could contribute their own material, and the pieces that belonged could be screened, curated, and shown next to the film.",
+        "People contributed their own material, and the pieces that fit were screened, curated and shown next to the film.",
       awards: null,
       visual: {
         kind: "video",
@@ -559,14 +560,14 @@ window.PORTFOLIO = {
       partners: ["Caviar Films", "NRK", "SVT", "VARA", "Arte", "TV3", "YLE", "Eén"],
       team: "12",
       story:
-        "A European transmedia crime series that went out live, in several languages, at the same time across a group of state broadcasters — with online games and a live event in Brussels. Players moved between the broadcast, a map of the city, and more than twenty minigames.",
+        "A European transmedia crime series broadcast live, in several languages, at the same time by a group of state broadcasters, with online games and a live event in Brussels. Players moved between the broadcast, a map of the city and more than twenty minigames.",
       responsibilities:
-        "As software engineer I worked with a team of twelve. I was the technical producer and I built the mini-games that sat alongside the series.",
-      scopeNote: "A transmedia series with twelve of us, from 2010 to 2012.",
+        "I was technical product manager in a team of twelve, and as software engineer I built the mini-games that ran alongside the series.",
+      scopeNote: "A transmedia series built by a team of twelve, from 2010 to 2012.",
       partnersNote:
         "Caviar Films produced the series with a group of European broadcasters — NRK, SVT, VARA, Arte, TV3, YLE, and Eén.",
       result:
-        "Around two million people watched. A hundred thousand played, and ten thousand created something inside the story — fewer than a straight broadcast would gather, but the people who jumped in went much deeper.",
+        "Around two million people watched, 100,000 played and over 10,000 created something inside the story. That is fewer people than a straight broadcast reaches, but the ones who joined in went much deeper.",
       awards: "The series was nominated for a Digital Emmy and a Prix Europa Award.",
       awardTags: ["Digital Emmy nomination", "Prix Europa"],
       visual: { kind: "video", src: "media/spiral.mp4?v=2", poster: "media/spiral.jpg?v=2" },
@@ -587,13 +588,13 @@ window.PORTFOLIO = {
       partners: ["Universal Music"],
       team: "8",
       story:
-        "A Facebook karaoke app and a YouTube video for Universal Music, promoting Jessie J’s single Price Tag to teenage girls. Your webcam synced to a prerecorded video, Facebook Connect folded in some of your info, and the tracking rewarded you for dancing along.",
+        "A Facebook karaoke app and a YouTube video for Universal Music, promoting Jessie J’s single Price Tag to teenage girls. Your webcam synced to a prerecorded video, Facebook Connect pulled in some of your info and the tracking rewarded you for dancing along.",
       responsibilities:
-        "I was the software engineer — I programmed the karaoke app and coordinated with another developer — the webcam, the bitmap tracking, Facebook Connect, and the backend that ran it in eight languages.",
-      scopeNote: "A music-campaign experiment with eight of us, in 2011.",
+        "I was the software engineer. I programmed the karaoke app and coordinated with another developer on the webcam, the bitmap tracking, Facebook Connect and the backend that ran it in eight languages.",
+      scopeNote: "A music-campaign experiment built by a team of eight in 2011.",
       partnersNote: "Universal Music was the partner.",
       result:
-        "In the first weeks it picked up more than 10,000 views and 1,000 shares. It ran in eight languages and more than 30 countries — the first Universal Music Germany interactive project they distributed internationally.",
+        "In the first weeks it picked up more than 10,000 views and 1,000 shares. It ran in eight languages and more than 30 countries, and was the first interactive project Universal Music Germany distributed internationally.",
       awards: null,
       press: [
         {
@@ -619,10 +620,10 @@ window.PORTFOLIO = {
       partners: ["MyVideo", "Medienboard"],
       team: "8",
       story:
-        "Notruf Deutschland is an interactive drama told across multiple platforms, which aims to provoke a public debate around the subject of reality TV. It reveals how reality shows actually work: framing the participants, manipulating content and deceiving the viewers. At its core is a scripted reality show, which gradually exceeds all moral and social conventions.\n\nIt blends reality and fiction in a puzzle the audience is invited to unravel: discover backstage material of the show, discuss the implications of such a format and eventually take action to stop it. Seven episodes of five minutes.",
+        "Notruf Deutschland is an interactive drama told across several platforms. It sets out to provoke a public debate about reality TV by showing how reality shows work: they frame the participants, manipulate content and deceive the viewers. At its core is a scripted reality show that gradually breaks every moral and social convention.\n\nIt blends reality and fiction in a puzzle for the audience to unravel. Viewers find backstage material from the show, discuss what such a format means and eventually take action to stop it. Seven episodes of five minutes each.",
       responsibilities:
-        "I was the software engineer — I programmed the interactive player — live compositing of the viewer’s photo at preset timecodes, Facebook photo import, and a face-recognition step so only pictures with one face were used.",
-      scopeNote: "An experimental web series with eight of us, from 2010 to 2011.",
+        "I was the software engineer. I programmed the interactive player: live compositing of the viewer’s photo at preset timecodes, Facebook photo import, and a face-recognition step so that only pictures with one face were used.",
+      scopeNote: "An experimental web series built by a team of eight, from 2010 to 2011.",
       partnersNote: "We made this for MyVideo, with funding from Medienboard.",
       result: null,
       awards: "The interactive page went viral with hundreds of thousands of views.",
