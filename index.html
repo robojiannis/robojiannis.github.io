@@ -4,10 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0b1f25" />
     <title>Jiannis Sotiropoulos — Work</title>
     <meta
       name="description"
-      content="Senior Technical Product Manager. Co-founder of Honig Studios in Berlin, 2010 to 2026. I pick the stack, ship the product, and stay after launch."
+      content="Games and apps, from first prototype to live ops. Head of Product, Technical Product Manager, Operations. Co-founder of Honig Studios in Berlin, 2010 to 2026."
     />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -18,93 +19,103 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=55" />
+    <link rel="stylesheet" href="css/styles.css?v=84" />
   </head>
   <body>
-    <div class="frame">
+    <canvas class="pond" id="pond" aria-hidden="true"></canvas>
+
+    <div class="frame" id="frame">
       <header class="top">
-        <div class="identity">
-          <p class="name">Jiannis Sotiropoulos</p>
-          <p class="meta" id="meta"></p>
-        </div>
-        <div class="bio">
-          <p class="hire" id="hire"></p>
-          <ul class="trail">
-            <li>
-              <span class="mark-slot" aria-hidden="true">
-                <svg class="mark mark-sq" viewBox="0 0 10 10"><rect width="10" height="10" /></svg>
-              </span>
-              <span>I am building <a class="quiet-link" href="https://whether.games" target="_blank" rel="noopener noreferrer">whether.games</a>, a B2B AI platform that scores game pitch decks against each publisher’s investment criteria. First B2B accounts are onboarded and it now processes hundreds of submissions.</span>
-            </li>
-            <li>
-              <span class="mark-slot" aria-hidden="true">
-                <svg class="mark mark-hex" viewBox="0 0 10 12"><polygon points="5,0 10,2.9 10,9.1 5,12 0,9.1 0,2.9" /></svg>
-              </span>
-              <div class="trail-copy">
-                <span>Co-founder, Honig Studios, 2010 to 2026. Led a 35-person cross-functional team and managed ten engineers, owning hiring, mentoring and sprint execution.</span>
-                <span id="proof" class="trail-proof" hidden></span>
-              </div>
-            </li>
-          </ul>
-        </div>
+        <p class="name">Jiannis Sotiropoulos</p>
+        <p class="meta">Berlin · DE / EN / EL · <a href="https://www.linkedin.com/in/jiannissotiropoulos/" rel="noreferrer">LinkedIn</a></p>
       </header>
 
-      <section class="work" aria-label="Work">
-        <div class="filters">
-          <div class="filter-block">
-            <div class="filter-heading">
-              <h1>Work</h1>
-              <a class="list-toggle quiet-link" id="list-toggle" hidden>Full list</a>
-            </div>
-            <div class="chip-row" data-filter="type" role="group" aria-label="Work">
-              <button type="button" class="chip" data-type="hired">Client work</button>
-              <button type="button" class="chip" data-type="own">Own project</button>
-            </div>
-          </div>
-          <div class="filter-block">
-            <h2>Role</h2>
-            <div class="chip-row" data-filter="seat" role="group" aria-label="Role">
-              <button type="button" class="chip" data-seat="technical">Technical Product Manager</button>
-              <button type="button" class="chip" data-seat="solutions">Software engineer</button>
-              <button type="button" class="chip" data-seat="product">Product owner</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="table-head" aria-hidden="true">
-          <span></span>
-          <span>Name</span>
-          <span>Type</span>
-          <span>Role</span>
-          <span>Partners</span>
-        </div>
-        <div id="index" class="index"></div>
+      <!-- Clear water: only the claim. The koi swim around it and tint its letters. -->
+      <section class="surface">
+        <h1 class="claim" id="claim">
+          <span class="sr">Three ponds. One fish.</span>
+          <canvas class="claim-line" id="claim-a" aria-hidden="true"></canvas>
+          <canvas class="claim-line" id="claim-b" aria-hidden="true"></canvas>
+        </h1>
       </section>
 
-      <footer class="foot">
-        <div class="foot-block">
-          <h2>Education</h2>
-          <ul id="edu"></ul>
-        </div>
-        <div class="foot-block">
-          <h2>Skills</h2>
-          <ul id="skills"></ul>
-        </div>
-        <div class="foot-block">
-          <h2>Contact</h2>
-          <ul id="contact"></ul>
-        </div>
-      </footer>
+      <!-- Deeper water: everything else sits on a blurred layer, so the koi under it read as further down. -->
+      <div class="deep">
+        <section class="hero">
+          <div class="hero-copy scrim">
+          <p class="sub">Product, code and operations: <em>usually separate hires.</em></p>
+          <p class="lede"><span id="lede-role" aria-live="polite">Co-founder of Honig Studios in Berlin, 2010 to 2026: sixteen years of games and apps, from first prototype to live ops.</span> Now building <a href="https://whether.games" target="_blank" rel="noopener noreferrer">whether.games</a>, which scores game pitch decks against each publisher’s criteria.</p>
+          <div class="actions" data-actions></div>
+          </div>
+
+          <div class="hero-foot">
+            <div class="view scrim">
+              <span class="label" id="f-view">Viewing as</span>
+              <div class="seg" role="group" aria-labelledby="f-view">
+                <button type="button" data-role="all">All work</button>
+                <button type="button" data-role="hop">Head of Product</button>
+                <button type="button" data-role="tpm">Technical PM</button>
+                <button type="button" data-role="ops">Operations</button>
+              </div>
+            </div>
+
+            <ul class="facts scrim" id="facts">
+              <li><b data-count="300" data-suffix="k">300k</b><span>players on a live game</span></li>
+              <li><b data-count="8">8</b><span>platforms at one launch</span></li>
+              <li><b data-count="5" data-prefix="€" data-suffix="M">€5M</b><span>funding for one product</span></li>
+              <li><b data-count="14">14</b><span>industry awards</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="work" id="work">
+          <h2 class="section-title scrim">Selected work</h2>
+          <div class="cards" id="cards"></div>
+
+          <div class="more scrim" id="more">
+            <div class="more-head">
+              <h3 class="more-title" id="more-count"></h3>
+              <div class="filter">
+                <span class="label" id="f-type">Type</span>
+                <div class="seg" role="group" aria-labelledby="f-type">
+                  <button type="button" data-type="all">All</button>
+                  <button type="button" data-type="game">Game</button>
+                  <button type="button" data-type="web">Web</button>
+                  <button type="button" data-type="app">App</button>
+                </div>
+              </div>
+            </div>
+            <div class="table-head label" id="table-head" aria-hidden="true"><span>Project</span><span>Type</span><span>Role</span><span>Partners</span><span>Outcome</span></div>
+            <div id="rows"></div>
+            <button type="button" class="linkbtn" id="more-toggle" hidden></button>
+          </div>
+        </section>
+
+        <section class="closing" aria-labelledby="closing-title">
+          <div class="scrim">
+            <h2 class="section-title" id="closing-title">Let’s talk</h2>
+            <p>Hiring for product, technical product or operations? Email me.</p>
+            <div class="actions" data-actions></div>
+          </div>
+        </section>
+
+        <footer class="foot scrim">
+          <div>
+            <h2 class="label">Education</h2>
+            <p>MA European Media Studies, University of Potsdam / FH Potsdam, 2005–2007</p>
+            <p>BA Sociology, Panteion University, Athens, 2000–2004</p>
+          </div>
+          <div>
+            <h2 class="label">Skills</h2>
+            <p class="skill"><span class="label">Product</span><span>Technical product management, product strategy, engineering management, operations, public funding</span></p>
+            <p class="skill"><span class="label">Tech</span><span>TypeScript, React, Node.js, Firebase, Google Cloud, Vertex AI, CI/CD, third-party APIs</span></p>
+          </div>
+        </footer>
+      </div>
     </div>
 
-    <div class="hover-slot" id="hover-slot" hidden>
-      <aside class="hover-card" id="hover-card">
-        <video muted loop playsinline preload="none"></video>
-        <img alt="" />
-      </aside>
-    </div>
-
-    <script src="js/data.js?v=81"></script>
-    <script src="js/app.js?v=61"></script>
+    <script src="js/data.js?v=98"></script>
+    <script src="js/vendor/ascii-koi-pond.js"></script>
+    <script type="module" src="js/app.js?v=89"></script>
   </body>
 </html>
