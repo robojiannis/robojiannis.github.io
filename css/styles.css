@@ -210,50 +210,21 @@ button {
 }
 
 /* Deeper water: the content keeps the column. Koi stay sharp in open water
-   and only blur where they pass under content (see .scrim). */
+   and fade where they pass under content (see .scrim). */
 .deep {
   padding: 0 0 72px;
 }
 
-/* A soft patch of deeper water behind one group of content: blurred, darkened,
-   feathered at every edge so it has no visible box. Groups hug their content,
-   so the gaps between them stay clear. */
+/* Deeper water behind a group of content: no blur patch. The koi fade out under each text line
+   and ease back in around it (see dim in js/app.js), so they read as deeper and nothing has an edge. */
 .scrim {
-  --sx: 40px; /* soft edge around the text, sideways and up/down */
-  --sy: 32px;
   position: relative;
   isolation: isolate;
 }
 
-/* small neighbours (facts, career entries): a shorter edge, each hugging its own text,
-   so the water between them stays clear */
+/* small neighbours (facts, career entries, table cells) hug their own text */
 .scrim-tight {
-  --sx: 22px;
-  --sy: 16px;
   justify-self: start;
-}
-
-/* facts and career: no blur patch; the koi fade under each text line instead (see dim in app.js) */
-.facts .scrim-tight::before,
-.career .scrim-tight::before {
-  display: none;
-}
-
-.scrim::before {
-  content: "";
-  position: absolute;
-  inset: calc(var(--sy) * -1) calc(var(--sx) * -1);
-  z-index: -1;
-  pointer-events: none;
-  background: var(--tint, var(--deep));
-  -webkit-backdrop-filter: blur(9px) saturate(0.8);
-  backdrop-filter: blur(9px) saturate(0.8);
-  --feather-x: linear-gradient(to right, transparent, #000 var(--sx), #000 calc(100% - var(--sx)), transparent);
-  --feather-y: linear-gradient(to bottom, transparent, #000 var(--sy), #000 calc(100% - var(--sy)), transparent);
-  -webkit-mask-image: var(--feather-x), var(--feather-y);
-  -webkit-mask-composite: source-in;
-  mask-image: var(--feather-x), var(--feather-y);
-  mask-composite: intersect;
 }
 
 /* each patch hugs its own text, so the water beside a short line stays clear */

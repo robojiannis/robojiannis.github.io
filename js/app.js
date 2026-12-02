@@ -333,7 +333,7 @@ const pond = window.AsciiKoi.createPond({
   dimFloor: 0.12,
   dim: () => {
     const out = [];
-    for (const el of document.querySelectorAll(".facts .scrim-tight, .career .scrim-tight")) {
+    for (const el of document.querySelectorAll(".scrim, .filters, .contrib-grid")) {
       const rg = document.createRange();
       rg.selectNodeContents(el);
       for (const r of rg.getClientRects()) {
@@ -343,7 +343,7 @@ const pond = window.AsciiKoi.createPond({
     }
     return out;
   },
-  // koi fade under each text line of the stats and career (soft edges, no box); the claim keeps its own glow
+  // koi fade under each text line of every .scrim group, the filters and the contribution grid (soft edges, no box); the claim keeps its own glow
 });
 const fit = () => pond.size(innerWidth * POND_SCALE, innerHeight * POND_SCALE);
 fit();
