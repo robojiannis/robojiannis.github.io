@@ -16,7 +16,7 @@ window.PORTFOLIO = {
     },
     tpm: {
       facts: [[18, "", "", "years building software products"], [10, "", "", "engineers managed directly"], [8, "", "", "platforms shipped in one launch"], [300, "", "K", "users on a product I managed and scaled from prototype"]],
-      sub: ["A technical Product Manager", "who also leads product and runs operations."],
+      sub: ["A Technical Product Manager", "who also leads product and runs operations."],
       lede: "Technical product manager who picks the stack and writes code when it helps. At Honig Studios I shipped games, apps and web platforms, built payments across three storefronts and cut release-to-test from days to hours.",
       cv: { EN: "media/CVs/Sotiropoulos - TPM - CV(en).pdf", DE: "media/CVs/Sotiropoulos - TPM -CV(de).pdf" },
     },
