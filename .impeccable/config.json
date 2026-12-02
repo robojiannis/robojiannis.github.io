@@ -1,0 +1,47 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-02T07:51:33.569Z",
+        "reason": "owner decision recorded in ~/Sites/personal/portfolio-redesign/HANDOFF.md: keep current look (Instrument Serif)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-02T07:51:33.589Z",
+        "reason": "owner decision recorded in ~/Sites/personal/portfolio-redesign/HANDOFF.md: keep current look (Instrument Sans)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T07:51:37.982Z",
+        "reason": "owner decision recorded in HANDOFF.md: keep cream #F3EFE6"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T12:37:49.569Z",
+        "reason": "Claude: the h1 is a visually hidden text copy of the claim, which is drawn on canvas at ~180px; the static scan reads the hidden h1 as the dominant heading. Rendered scale is 180 (claim) / 44 / 28 / 16."
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T13:01:33.691Z",
+        "reason": "Claude: the only src-less <img> is the hover card's slot inside a [hidden] wrapper; app.js sets its src on hover and it is display:none until then, so it never renders as a broken box."
+      }
+    ]
+  }
+}
