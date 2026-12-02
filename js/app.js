@@ -1,5 +1,5 @@
 import { createAsciiReveal } from "./vendor/ascii-reveal.js";
-import { asciiSelect } from "./ascii-select.js?v=5";
+import { asciiSelect } from "./ascii-select.js?v=6";
 
 const ROLE = { tpm: "Technical Product Manager", hop: "Head of Product", ops: "Operations" };
 const SHORT = { ...ROLE, tpm: "Technical PM" };
@@ -11,6 +11,7 @@ const data = window.PORTFOLIO;
 const byId = new Map(data.projects.map((p) => [p.id, p]));
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ledeEl = document.getElementById("lede-role");
+const factsEl = document.getElementById("facts");
 const subEl = document.getElementById("sub-role");
 const rowsEl = document.getElementById("rows");
 const countEl = document.getElementById("more-count");
@@ -45,6 +46,11 @@ const view = () => data.views[viewKey()];
 
 // Email is assembled here so the address is not sitting in the HTML for scrapers.
 const EMAIL = ["robojiannis", "gmail.com"].join("@");
+// the imprint's address becomes a working link only here
+document.querySelectorAll("[data-email]").forEach((a) => {
+  a.href = `mailto:${EMAIL}`;
+  a.textContent = EMAIL;
+});
 function actions() {
   const cv = view().cv;
   const cvLinks = cv
@@ -54,43 +60,55 @@ function actions() {
   return `<a class="btn btn-primary" href="mailto:${EMAIL}">Email me</a>${cvLinks}`;
 }
 
-function details(p, withYears) {
-  const c = p.card;
-  const part = (label, text) => (text ? `<div><h4 class="label">${label}</h4><p>${esc(text)}</p></div>` : "");
-  const awards = p.awardTags !== null && p.awards; // Notruf's "awards" line is reach, not an award
-  const press = (p.press || []).slice(0, 2)
-    .map((q) => `<blockquote><p>“${esc(q.quote)}”</p><cite>${esc(q.source)}</cite></blockquote>`).join("");
-  const partners = p.partners && p.partners.length ? p.partners.join(", ") : "";
-  return `<div class="details">${part("Impact", c.impact)}${part("What I did", c.did)}${part("The product", c.story)}${
-    withYears ? `<div><h4 class="label">Years</h4><p>${esc(p.years)}</p></div>` : ""}${
-    partners ? `<div class="span2"><h4 class="label">Partners</h4><p>${esc(partners)}</p></div>` : ""}${
-    awards ? `<div class="wide"><h4 class="label">Awards</h4><p>${esc(awards)}</p></div>` : ""}${
-    press ? `<div class="wide press"><h4 class="label">Press</h4>${press}</div>` : ""}</div>`;
+// The detail view, as on the earlier site: story, responsibilities, scale & impact and press
+// on the left, the visual on the right.
+function paras(text, kicker) {
+  const parts = String(text || "").split(/\n\n+/).map((t) => t.trim()).filter(Boolean);
+  return parts
+    .map((t, i) => (i === 0 && kicker ? `<p><span class="kicker">${kicker}</span><br>${esc(t)}</p>` : `<p>${esc(t)}</p>`))
+    .join("");
 }
-
-// An open row plays its video.
-function media(p, open) {
+function visual(p) {
   const v = p.visual;
-  if (v && v.kind === "video")
-    return open && !reduceMotion
-      ? `<video class="media" src="${v.src}" poster="${v.poster}" autoplay muted loop playsinline></video>`
-      : `<video class="media" src="${v.src}" poster="${v.poster}" preload="none" muted loop playsinline></video>`;
-  if (v) return `<img class="media" src="${v.src}" alt=""${v.pos ? ` style="object-position:${v.pos}"` : ""} />`;
-  return p.card.tile ? `<div class="media tile"><pre aria-hidden="true">${esc(p.card.tile)}</pre></div>` : "";
+  if (!v) return "";
+  return v.kind === "video"
+    ? `<div class="visual"><video muted loop playsinline preload="metadata" poster="${v.poster}" src="${v.src}"></video></div>`
+    : `<div class="visual"><img src="${v.src}" alt=""${v.pos ? ` style="object-position:${v.pos}"` : ""}></div>`;
 }
 
 function row(p) {
-  const open = state.open === p.id;
-  return `<div class="row${open ? " is-open" : ""}" data-id="${p.id}">
-    <button type="button" class="row-line toggle" data-id="${p.id}" aria-expanded="${open}">
-      <span class="row-name">${esc(p.name)}</span>
-      <span class="row-type">${KIND[p.kind]}</span>
-      <span class="row-role">${p.roles.map((r) => SHORT[r]).join(" · ")}</span>
-      <span class="row-partners">${p.partners && p.partners.length ? esc(p.partners.join(" · ")) : "—"}</span>
-      <span>${esc(p.outcome)}</span>
+  const v = p.visual;
+  const roles = p.roles.map((r) => SHORT[r]).join(" · ");
+  const partners = p.partners && p.partners.length ? p.partners.join(" · ") : "";
+  const impact = [p.scopeNote, p.result, p.awards].filter(Boolean).join("\n\n");
+  const press = (p.press || []).map((q) => `<blockquote><p>${esc(q.quote)}</p><cite>${esc(q.source)}</cite></blockquote>`).join("");
+  return `<article class="row" data-id="${p.id}" data-video="${v && v.kind === "video" ? v.src : ""}" data-image="${v && v.kind !== "video" ? v.src : ""}" data-poster="${v ? v.poster || v.src : ""}">
+    <button type="button" class="row-line" aria-expanded="false">
+      <span class="name-cell scrim scrim-tight">
+        <span class="proj-name">${esc(p.name)}</span>
+        <span class="row-years">${esc(p.years)}</span>
+        <span class="row-meta">${esc([KIND[p.kind], roles].join(" · "))}</span>
+      </span>
+      <span class="muted scrim scrim-tight">${KIND[p.kind]}</span>
+      <span class="muted scrim scrim-tight">${roles}</span>
+      <span class="muted scrim scrim-tight">${partners ? esc(partners) : "—"}</span>
+      <span class="muted scrim scrim-tight">${esc(p.outcome)}</span>
     </button>
-    ${open ? `<div class="row-panel">${media(p, true)}${details(p, true)}</div>` : ""}
-  </div>`;
+    <div class="panel">
+      <div class="panel-inner">
+        <div class="panel-body">
+          <div class="panel-copy">
+            <div class="story">${paras(p.story, "Story")}</div>
+            ${paras(p.responsibilities, "Responsibilities")}
+            ${impact ? paras(impact, "Scale &amp; impact") : ""}
+            ${press ? `<div class="clippings">${press}</div>` : ""}
+          </div>
+          ${visual(p)}
+        </div>
+      </div>
+    </div>
+    <span class="row-rule" aria-hidden="true"></span>
+  </article>`;
 }
 
 // One table of every project that matches both filters, newest first; none is highlighted.
@@ -101,8 +119,13 @@ function render() {
 
   const [sub, subEm] = view().sub;
   subEl.innerHTML = `${esc(sub)} <em>${esc(subEm)}</em>`;
-  ledeEl.textContent = view().lede;
+  // "Honig Studios" links to the studio's site, as whether.games does in the same paragraph
+  factsEl.innerHTML = view().facts
+    .map(([n, pre, suf, text]) => `<li class="scrim scrim-tight"><b data-count="${n}" data-prefix="${pre}" data-suffix="${suf}">${pre}${n}${suf}</b><span>${esc(text)}</span></li>`)
+    .join("");
+  ledeEl.innerHTML = esc(view().lede).replace("Honig Studios", `<a href="https://honigstudios.github.io/" target="_blank" rel="noopener noreferrer">Honig Studios</a>`);
   document.querySelectorAll("[data-actions]").forEach((el) => (el.innerHTML = actions()));
+  hideHover(true); // the card lives inside a row; take it out before the rows are replaced
   rowsEl.innerHTML = matching.length
     ? matching.map(row).join("")
     : `<p class="empty">No projects match these filters.</p>`;
@@ -146,15 +169,6 @@ function stack(els) {
       });
   }
 }
-// For content that just appeared: hide it at once, then stack it.
-function decode(els) {
-  els = [...els].filter(Boolean);
-  els.forEach((el) => {
-    el.inert = true; // hidden text must not take focus
-    reveal.hide({ within: el, instant: true });
-  });
-  stack(els);
-}
 // The first screen (header, claim, hero) is never hidden; the decode is spent on the work below it.
 const BLOCKS = ".more-head, .table-head, .row, .closing, .foot > div";
 // Below the fold, blocks join the stack as they scroll in, in page order.
@@ -164,17 +178,37 @@ const io = new IntersectionObserver((entries) => {
   stack(shown.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)));
 });
 
-document.addEventListener("click", (e) => {
-  const toggle = e.target.closest(".toggle");
-  if (toggle) {
-    const id = toggle.dataset.id;
-    state.open = state.open === id ? null : id;
-    render();
-    const box = document.querySelector(`[data-id="${id}"]:not(button)`);
-    document.querySelector(`.toggle[data-id="${id}"]`)?.focus({ preventScroll: true });
-    if (state.open) decode([box.querySelector(".row-panel")]);
+// Open and close in place (no re-render), so the panel can slide.
+function closeAll() {
+  state.open = null;
+  rowsEl.querySelectorAll(".row.is-open").forEach((r) => {
+    r.classList.remove("is-open");
+    r.querySelector(".row-line").setAttribute("aria-expanded", "false");
+    const video = r.querySelector(".visual video");
+    if (video) {
+      video.pause();
+      video.currentTime = 0;
+    }
+  });
+}
+rowsEl.addEventListener("click", (e) => {
+  const button = e.target.closest(".row-line");
+  if (!button) return;
+  const r = button.closest(".row");
+  const already = state.open === r.dataset.id;
+  hideHover(true);
+  closeAll();
+  if (already) {
+    r.classList.add("just-closed"); // keep the years hidden until the pointer leaves
+    r.classList.remove("is-peek");
     return;
   }
+  state.open = r.dataset.id;
+  r.classList.add("is-open");
+  r.classList.remove("is-peek", "just-closed");
+  button.setAttribute("aria-expanded", "true");
+  if (!reduceMotion) r.querySelector(".visual video")?.play().catch(() => {});
+  r.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
 });
 
 // Role also sets the intro, the line under the claim and the CV; both narrow the table.
@@ -194,35 +228,84 @@ const typeDD = asciiSelect(document.getElementById("dd-type"), {
   onChange: (v) => { state.kinds = v; filtered(); },
 });
 
-// Hover previews (mouse only): a table row shows a small floating clip.
-if (matchMedia("(hover: hover)").matches && !reduceMotion) {
-  document.addEventListener("mouseover", (e) => {
-    const row = e.target.closest(".row:not(.is-open)");
-    const v = row && byId.get(row.dataset.id).visual;
-    if (v && !row.querySelector(".peek"))
-      row.insertAdjacentHTML(
-        "beforeend",
-        `<div class="peek" aria-hidden="true">${
-          v.kind === "video"
-            ? `<video src="${v.src}" poster="${v.poster}" autoplay muted loop playsinline></video>`
-            : `<img src="${v.src}" alt="" />`
-        }</div>`
-      );
-  });
-  document.addEventListener("mouseout", (e) => {
-    const left = (sel) => {
-      const el = e.target.closest(sel);
-      return el && !el.contains(e.relatedTarget) ? el : null;
-    };
-    left(".row")?.querySelector(".peek")?.remove();
-  });
+// Hover (desktop): the row shows its years, and its visual rises from under the row's bottom line.
+// One card is shared; it is moved into the hovered row, under that row's rule.
+const hoverSlot = document.getElementById("hover-slot");
+const hoverCard = document.getElementById("hover-card");
+const hoverVideo = hoverCard.querySelector("video");
+const hoverImage = hoverCard.querySelector("img");
+let hoverRow = null;
+let hideTimer = 0;
+function clearHoverMedia() {
+  hoverVideo.pause();
+  hoverVideo.removeAttribute("src");
+  hoverVideo.removeAttribute("poster");
+  hoverVideo.load();
+  hoverImage.removeAttribute("src");
+  hoverCard.classList.remove("is-video", "is-image");
 }
+function showHover(r) {
+  if (matchMedia("(max-width: 860px)").matches || r.classList.contains("is-open")) return;
+  const { video, image, poster } = r.dataset;
+  if (!video && !image) return;
+  clearTimeout(hideTimer);
+  if (hoverRow && hoverRow !== r) hoverRow.classList.remove("has-hover");
+  hoverRow = r;
+  r.classList.add("has-hover");
+  r.appendChild(hoverSlot);
+  r.appendChild(r.querySelector(".row-rule")); // the rule stays drawn over the card
+  clearHoverMedia();
+  if (video) {
+    hoverCard.classList.add("is-video");
+    hoverVideo.poster = poster;
+    hoverVideo.src = video;
+  } else {
+    hoverCard.classList.add("is-image");
+    hoverImage.src = image;
+  }
+  hoverSlot.hidden = false;
+  hoverCard.classList.remove("is-on");
+  void hoverCard.offsetWidth;
+  if (video && !reduceMotion) hoverVideo.play().catch(() => {});
+  requestAnimationFrame(() => hoverCard.classList.add("is-on"));
+}
+function hideHover(immediate) {
+  hoverCard.classList.remove("is-on");
+  hoverVideo.pause();
+  const from = hoverRow;
+  hoverRow = null;
+  const hide = () => {
+    if (hoverCard.classList.contains("is-on")) {
+      if (from && from !== hoverRow) from.classList.remove("has-hover");
+      return;
+    }
+    from?.classList.remove("has-hover");
+    hoverSlot.hidden = true;
+    clearHoverMedia();
+    document.body.appendChild(hoverSlot);
+  };
+  clearTimeout(hideTimer);
+  if (immediate) hide();
+  else hideTimer = setTimeout(hide, 1100); // the card sinks back under the line first
+}
+rowsEl.addEventListener("mouseover", (e) => {
+  const r = e.target.closest(".row");
+  if (!r || r.contains(e.relatedTarget)) return;
+  if (!r.classList.contains("is-open") && !r.classList.contains("just-closed")) r.classList.add("is-peek");
+  showHover(r);
+});
+rowsEl.addEventListener("mouseout", (e) => {
+  const r = e.target.closest(".row");
+  if (!r || r.contains(e.relatedTarget)) return;
+  r.classList.remove("is-peek", "just-closed");
+  hideHover();
+});
 
 // The figures count up from 0 once, when the page opens.
-const nums = [...document.querySelectorAll("#facts [data-count]")];
 const showNum = (b, n) => (b.textContent = `${b.dataset.prefix || ""}${n}${b.dataset.suffix || ""}`);
-if (!reduceMotion) nums.forEach((b) => showNum(b, 0));
 function countUp() {
+  const nums = [...document.querySelectorAll("#facts [data-count]")];
+  if (!reduceMotion) nums.forEach((b) => showNum(b, 0));
   if (reduceMotion) return;
   const start = performance.now();
   const tick = (now) => {
@@ -241,10 +324,12 @@ const claimEl = document.getElementById("claim");
 const pond = window.AsciiKoi.createPond({
   canvas,
   most: 14,
+  water: 2, // the pond is drawn at 2/3 scale, so its water texture needs more strength to read
   dpr: () => Math.min(devicePixelRatio || 1, 2) / POND_SCALE,
   reduce: reduceMotion,
   // koiLight is the plain fish's body: a muted grey-green, so the school stays in the background
-  palette: () => ({ water: "#0b1f25", ink: "#eee8dc", accent: "#e8784f", koiLight: "#6e7e7c", koiDark: "#3a3632", dark: true }),
+  // dot is the water's texture (caustics, sparkles, wakes): the reference's cream, independent of the muted fish
+  palette: () => ({ water: "#0b1f25", ink: "#eee8dc", accent: "#e8784f", koiLight: "#6e7e7c", koiDark: "#3a3632", dot: "#ece6da", dark: true }),
   // no dim box: the library fades koi under a whole rectangle, which reads as a dark block behind the claim;
   // the letters' own glow is enough to keep them readable
 });

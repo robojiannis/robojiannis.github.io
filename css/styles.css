@@ -219,21 +219,31 @@ button {
    feathered at every edge so it has no visible box. Groups hug their content,
    so the gaps between them stay clear. */
 .scrim {
+  --sx: 40px; /* soft edge around the text, sideways and up/down */
+  --sy: 32px;
   position: relative;
   isolation: isolate;
+}
+
+/* small neighbours (facts, career entries): a shorter edge, each hugging its own text,
+   so the water between them stays clear */
+.scrim-tight {
+  --sx: 22px;
+  --sy: 16px;
+  justify-self: start;
 }
 
 .scrim::before {
   content: "";
   position: absolute;
-  inset: -32px -40px;
+  inset: calc(var(--sy) * -1) calc(var(--sx) * -1);
   z-index: -1;
   pointer-events: none;
   background: var(--deep);
   -webkit-backdrop-filter: blur(9px) saturate(0.8);
   backdrop-filter: blur(9px) saturate(0.8);
-  --feather-x: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
-  --feather-y: linear-gradient(to bottom, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  --feather-x: linear-gradient(to right, transparent, #000 var(--sx), #000 calc(100% - var(--sx)), transparent);
+  --feather-y: linear-gradient(to bottom, transparent, #000 var(--sy), #000 calc(100% - var(--sy)), transparent);
   -webkit-mask-image: var(--feather-x), var(--feather-y);
   -webkit-mask-composite: source-in;
   mask-image: var(--feather-x), var(--feather-y);
@@ -318,7 +328,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 20px;
+  gap: 12px 32px;
 }
 
 /* Multiselect (js/ascii-select.js), drawn like the koi: character-cell tiles with a glyph pressed in */
@@ -344,23 +354,47 @@ button {
   transition: background-color 0.18s var(--ease), box-shadow 0.18s var(--ease), color 0.18s var(--ease);
 }
 
+.dd .label {
+  color: var(--body);
+}
+
+/* a bordered control, so the filters read as controls and not as captions */
 .dd-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 40px;
-  padding: 0;
-  border: 0;
-  background: none;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: rgba(8, 23, 27, 0.7);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   color: var(--ink);
-  font: 500 14px var(--sans);
+  font: 500 15px var(--sans);
   cursor: pointer;
-  transition: color 0.2s var(--ease);
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+/* a filter that is narrowing the table says so */
+.dd.is-set .dd-trigger {
+  border-color: var(--accent);
 }
 
 .dd-trigger:hover,
 .dd-trigger[aria-expanded="true"] {
+  border-color: var(--accent);
   color: var(--accent);
+}
+
+/* fixed widths, shared by both filters, so a selection never moves the trigger or its box:
+   the value fits "Head of Product +2", the box fits the longest option */
+.dd-value {
+  width: 128px;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dd-trigger:hover .dd-caret,
@@ -373,9 +407,9 @@ button {
 .dd-panel {
   position: absolute;
   top: calc(100% + 4px);
-  left: 0;
+  right: 0; /* both boxes hang from the right edge of their filter: same place every time */
   z-index: 5;
-  min-width: 100%;
+  width: 200px;
   padding: 8px 14px;
   border-radius: 4px;
   background: rgba(8, 23, 27, 0.9);
@@ -384,11 +418,6 @@ button {
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
   white-space: nowrap;
   outline: none;
-}
-
-.dd-right .dd-panel {
-  right: 0;
-  left: auto;
 }
 
 .dd-panel:focus-visible {
@@ -496,71 +525,6 @@ button {
   scroll-margin-top: 16px;
 }
 
-.media {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 3px;
-  background: var(--media-bg);
-}
-
-.tile {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.tile pre {
-  margin: 0;
-  font: 7px/9px var(--mono);
-  color: var(--accent);
-}
-
-.details {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--block) 40px;
-  font-size: 14px;
-  color: var(--body);
-}
-
-.details .span2 {
-  grid-column: span 2;
-}
-
-.details .wide {
-  grid-column: 1 / -1;
-}
-
-.details h4 {
-  margin-bottom: 4px;
-}
-
-.press {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px 40px;
-}
-
-.press h4 {
-  grid-column: 1 / -1;
-}
-
-.press blockquote {
-  margin: 0;
-  font: italic 400 16px/1.4 var(--serif);
-  color: var(--ink);
-}
-
-.press cite {
-  display: block;
-  margin-top: 4px;
-  font: normal 14px var(--sans);
-  color: var(--muted);
-}
-
 /* The table: five columns, shared by the head, the rows and an open row's panel */
 .more {
   scroll-margin-top: 16px;
@@ -568,11 +532,10 @@ button {
 
 .more-head {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px var(--block);
-  padding-bottom: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 16px;
 }
 
 .more-title {
@@ -580,101 +543,247 @@ button {
 }
 
 .table-head,
-.row-line,
-.row-panel {
+.row-line {
   display: grid;
   grid-template-columns: 1.8fr 0.6fr 1.5fr 1.6fr 2.1fr;
   gap: 16px;
+  align-items: start;
 }
 
 .table-head {
-  padding: 8px 0;
+  padding: 8px 4px;
   border-bottom: 1px solid var(--line-strong);
 }
 
+/* Rows, as on the earlier site: the years open under the name on hover, the visual rises from
+   under the row's bottom line, and a click slides the detail panel open. */
 .row {
   position: relative;
-  border-bottom: 1px solid var(--line);
+  isolation: isolate;
+  z-index: 1;
+}
+
+.row.has-hover {
+  z-index: 6;
+}
+
+/* the bottom line is its own element, drawn over the rising card */
+.row-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
+  transform: translateZ(0);
 }
 
 .row-line {
   width: 100%;
-  padding: 12px 0;
+  padding: 16px 4px;
   border: 0;
   background: none;
   font-size: 14px;
   color: var(--body);
   text-align: left;
   cursor: pointer;
+  transition: background-color 0.2s var(--ease);
 }
 
-.row-name {
-  font-weight: 500;
+.row-line:hover,
+.row:hover .row-line,
+.row.is-open .row-line {
+  background: rgba(238, 232, 220, 0.04);
+}
+
+.name-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.proj-name {
+  font-weight: 600;
   color: var(--ink);
-  transition: color 0.2s var(--ease);
 }
 
-.row-line:hover .row-name,
-.row.is-open .row-name {
-  color: var(--accent);
+.row-meta {
+  display: none;
 }
 
-.row-role,
-.row-partners {
+.row-years {
+  max-height: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  transition: max-height 0.32s var(--ease);
+}
+
+.row:hover .row-years,
+.row.is-peek .row-years,
+.row-line:focus-visible .row-years,
+.row.is-open .row-years {
+  max-height: 3.2em;
+}
+
+/* just closed by a click: keep the years folded until the pointer leaves */
+.row.just-closed .row-years,
+.row.just-closed:hover .row-years,
+.row.just-closed.is-peek .row-years {
+  max-height: 0;
+}
+
+.muted {
+  padding-top: 1px;
   color: var(--muted);
 }
 
-.row-panel {
-  align-items: start;
-  padding: 4px 0 24px;
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s var(--ease);
 }
 
-/* media under Project + Type, details under Role to Outcome */
-.row-panel > .media {
-  grid-column: 1 / 3;
+.row.is-open .panel {
+  grid-template-rows: 1fr;
 }
 
-.row-panel > .details {
-  grid-column: 3 / -1;
-  grid-template-columns: repeat(2, 1fr);
+.panel-inner {
+  overflow: hidden;
 }
 
-.row-panel .details .span2 {
-  grid-column: 1 / -1;
+.panel-body {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr;
+  gap: 28px;
+  padding: 16px 16px 28px;
+  border-radius: 0 0 4px 4px;
+  background: rgba(8, 23, 27, 0.72);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  font-size: 15px;
+  color: var(--body);
+}
+
+.panel-body p {
+  margin: 0 0 12px;
+}
+
+.panel-copy > :last-child,
+.panel-copy > :last-child p:last-child,
+.story p:last-child {
+  margin-bottom: 0;
+}
+
+.story {
+  margin-bottom: 18px;
+}
+
+.kicker {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.clippings {
+  margin-top: 6px;
+}
+
+.clippings blockquote {
+  margin: 0 0 20px;
+  padding: 2px 0 0 42px;
+  background: url(quotes.png) no-repeat left 4px;
+  color: var(--ink);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.clippings blockquote:last-child {
+  margin-bottom: 0;
+}
+
+.clippings blockquote p {
+  margin: 0;
+}
+
+.clippings cite {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-style: normal;
+  text-align: right;
+  color: var(--muted);
+}
+
+.visual {
+  align-self: start;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--media-bg);
+  aspect-ratio: 16 / 10;
+}
+
+.visual video,
+.visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the hover card: clipped to a band above the row's bottom line, it slides up from under it */
+.hover-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 200px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hover-card {
+  position: absolute;
+  left: 66.666%;
+  bottom: -16px;
+  z-index: 1;
+  width: min(260px, 28vw);
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, 100%);
+  transition: transform 1.1s var(--ease);
+}
+
+.hover-card.is-on {
+  transform: translate(-50%, 0);
+}
+
+.hover-card video,
+.hover-card img {
+  display: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--media-bg);
+}
+
+.hover-card.is-video video,
+.hover-card.is-image img {
+  display: block;
 }
 
 .empty {
-  padding: 16px 0;
+  padding: 16px 4px;
   font-size: 14px;
   color: var(--muted);
-}
-
-/* hover preview: floats above the row's right end, never takes clicks */
-.peek {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% - 4px);
-  z-index: 2;
-  width: 240px;
-  pointer-events: none;
-  animation: peek 0.25s var(--ease);
-}
-
-.peek video,
-.peek img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 3px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-}
-
-@keyframes peek {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
 }
 
 /* Closing */
@@ -689,9 +798,10 @@ button {
 }
 
 /* Footer */
+/* three levels: serif section title, ink row label (year or field), lighter detail */
 .foot {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
+  grid-template-columns: 1fr 1fr;
   gap: var(--block) 40px;
   margin-top: var(--section);
   padding-top: var(--block);
@@ -700,23 +810,51 @@ button {
   color: var(--body);
 }
 
-.foot h2 {
-  margin-bottom: 4px;
+.foot-title {
+  width: fit-content;
+  margin-bottom: 12px;
+  font: 400 var(--t-name) / 1.15 var(--serif);
+  color: var(--ink);
 }
 
-.foot p + p {
-  margin-top: 4px;
-}
-
-/* label in its own column, so wrapped lines align under the text, not the label */
-.skill {
+.foot-list {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 0 12px;
+  gap: 10px;
+  margin: 0;
 }
 
-.skill .label {
-  line-height: 1.75;
+/* the label in its own column, so wrapped lines align under the text, not the label */
+.foot-list > div {
+  justify-self: start; /* each row hugs its own text, so the blur does too */
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 0 16px;
+}
+
+.foot-list dt {
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.foot-list dd {
+  margin: 0;
+}
+
+
+/* Imprint: one quiet centred line below everything */
+.deep > .imprint {
+  width: fit-content;
+  max-width: var(--col);
+  margin-top: 64px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.imprint .label {
+  margin-right: 8px;
+  font-size: 11px;
 }
 
 @media (max-width: 860px) {
@@ -730,14 +868,42 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .details,
-  .press,
-  .row-panel > .details {
-    grid-template-columns: 1fr;
+  /* rows on a narrow screen: name, years and a meta line; no hover card */
+  .table-head,
+  .hover-slot {
+    display: none;
   }
 
-  .details .span2 {
-    grid-column: auto;
+  .row-line {
+    display: flex;
+    padding: 14px 4px;
+  }
+
+  .row-line .name-cell {
+    flex: 1;
+  }
+
+  .row-line > .muted {
+    display: none;
+  }
+
+  .row-years {
+    max-height: none;
+    margin-top: 2px;
+  }
+
+  .row-meta {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  .panel-body {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 4px 4px 24px;
   }
 }
 
@@ -768,33 +934,9 @@ button {
     margin-top: 40px;
   }
 
-  .table-head {
-    display: none;
-  }
-
-  .row-line {
-    grid-template-columns: 1fr auto;
-    gap: 2px 12px;
-  }
-
-  .row-line > :nth-child(3),
-  .row-line > :nth-child(5) {
-    grid-column: 1 / -1;
-  }
-
-  /* partners: shown in the open panel instead, so rows without any do not print a dash */
-  .row-line > :nth-child(4) {
-    display: none;
-  }
-
-  .row-panel {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .row-panel > .media,
-  .row-panel > .details {
-    grid-column: 1;
+  .clippings blockquote {
+    padding-left: 32px;
+    font-size: 15px;
   }
 }
 
@@ -810,5 +952,9 @@ button {
 
   .dd-panel.is-rising .dd-text {
     animation: none;
+  }
+
+  .row-years {
+    max-height: 3.2em;
   }
 }

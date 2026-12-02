@@ -164,6 +164,7 @@
   function createPond(opts) {
     const canvas = opts.canvas, ctx = canvas.getContext("2d");
     const reduce = !!opts.reduce;
+    const WATER = opts.water || 1;
     const MOST = Math.max(3, Math.round(opts.most || VARIETY.length));
     const N = 10, RAMP = " .:-=+*#%@", SUB = [0.25, 0.25, 0.75, 0.25, 0.25, 0.75, 0.75, 0.75];
     let vw = 0, vh = 0, dpr = 1, cw = 10, ch = 13, cols = 0, rows = 0, K = 1.85;
@@ -745,7 +746,8 @@
         eye: dark ? [16, 15, 14] : [30, 27, 24],
         /* fins read by value, as grey sharks do: lighter than dark water, darker than light water */
         fin: dark ? mixC(light, water, 0.25) : mixC(water, black, 0.34),
-        dot: dark ? light : ink,
+        /* local change: palette().dot sets the water's own glyphs (caustics, sparkles, wakes, rings) apart from the koi */
+        dot: c.dot ? rgb(c.dot) : dark ? light : ink,
         food: dark ? [206, 142, 74] : [150, 92, 40]
       };
       const scheme = (red, white, black) => ({ red, white, black, fin: dark ? mixC(white, water, 0.25) : P.fin });
@@ -808,9 +810,10 @@
           if (w > 0.03) { ctx.globalAlpha = Math.min(0.5, w * 1.2); ctx.fillText(w > 0.25 ? ":" : "·", x, y); continue; }
           /* the caustic net on open water, as faint strokes that drift and fold */
           const cl = caus(x, y);
-          if (cl > 0.8) { ctx.globalAlpha = (cl - 0.8) * 1.3; ctx.fillText(cl > 0.94 ? "~" : cl > 0.87 ? "-" : "·", x, y); continue; }
+          /* local change: opts.water scales the net and the sparkles (default 1) */
+          if (cl > 0.8) { ctx.globalAlpha = Math.min(1, (cl - 0.8) * 1.3 * WATER); ctx.fillText(cl > 0.94 ? "~" : cl > 0.87 ? "-" : "·", x, y); continue; }
           const h = h2(c, r);
-          if (h < spark) { ctx.globalAlpha = 0.1 + 0.12 * (0.5 + 0.5 * Math.sin(t * 0.9 + h * 900)); ctx.fillText("·", x, y); }
+          if (h < spark) { ctx.globalAlpha = Math.min(1, (0.1 + 0.12 * (0.5 + 0.5 * Math.sin(t * 0.9 + h * 900))) * WATER); ctx.fillText("·", x, y); }
         }
       }
       fill = -1;

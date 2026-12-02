@@ -83,6 +83,7 @@ export function asciiSelect(root, { label, allLabel, options, onChange, reduce }
     }
     items.forEach((_, j) => paintOption(j, prev[j] !== isOn(j)));
     valueEl.textContent = summary();
+    root.classList.toggle("is-set", selected.length > 0);
     onChange([...selected]);
   }
 
@@ -90,13 +91,6 @@ export function asciiSelect(root, { label, allLabel, options, onChange, reduce }
     if (open) return;
     open = true;
     panel.hidden = false;
-    // the box hangs under the trigger; anchored to the right edge instead when it would leave the screen
-    root.classList.remove("dd-right");
-    panel.style.left = `${trigger.offsetLeft}px`;
-    if (panel.getBoundingClientRect().right > innerWidth - 8) {
-      panel.style.left = "";
-      root.classList.add("dd-right");
-    }
     trigger.setAttribute("aria-expanded", "true");
     flicker(caret, "-", 3);
     opts.forEach((o, i) => {
@@ -159,6 +153,7 @@ export function asciiSelect(root, { label, allLabel, options, onChange, reduce }
       selected = items.map((o) => o.value).filter((v) => v && values.includes(v));
       items.forEach((_, j) => paintOption(j));
       valueEl.textContent = summary();
+      root.classList.toggle("is-set", selected.length > 0);
     },
   };
 }

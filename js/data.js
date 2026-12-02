@@ -1,24 +1,29 @@
 window.PORTFOLIO = {
-  // One view per CV: ?role= picks it. Each view has its own line under the claim, intro and CV.
+  // One view per CV: ?role= picks it. Each view has its own line under the claim, intro, four facts
+  // ([count, prefix, suffix, caption]) and CV.
   views: {
     all: {
-      sub: ["Product, code and operations:", "usually separate hires."],
-      lede: "Co-founder of Honig Studios in Berlin, 2010 to 2026: sixteen years of games and apps, from first prototype to live ops.",
+      facts: [[18, "", "", "years building software products"], [300, "", "K", "users: scaled a product from prototype"], [5, "€", "M", "managed for a single project"], [14, "", "", "industry awards for shipped work"]],
+      sub: ["Product, code and operations,", "in one person."],
+      lede: "Co-founder of Honig Studios in Berlin, 2010 to 2026: sixteen years of games, apps and web platforms, from first prototype to live ops.",
       cv: null,
     },
     hop: {
+      facts: [[300, "", "K", "users: scaled a product from prototype"], [5, "€", "M", "managed for a single project"], [8, "", "", "platforms shipped in one launch"], [35, "", "", "people led across product and engineering"]],
       sub: ["A Head of Product", "who also writes code and runs operations."],
-      lede: "Head of Product on The Lost Glitches, a live game that reached 300,000 players and €5M in funding, and on El Hijo, launched on eight platforms with THQ Nordic.",
+      lede: "Head of Product at Honig Studios for games, apps and web platforms: a live game grown to 300,000 players, €5M in funding raised, and a launch on eight platforms at once.",
       cv: { EN: "media/CVs/Sotiropoulos - Head of Product - CV (en).pdf", DE: "media/CVs/Sotiropoulos - Head of Product - CV (de).pdf" },
     },
     tpm: {
+      facts: [[18, "", "", "years building software products"], [10, "", "", "engineers managed directly"], [8, "", "", "platforms shipped in one launch"], [300, "", "K", "users on a backend I built for live ops"]],
       sub: ["A technical PM", "who has also run product and operations."],
-      lede: "Technical product manager who picks the stack and writes code when it helps: Sony Music’s audiobook app, payments across three storefronts, release-to-test cut from days to hours.",
+      lede: "Technical product manager who picks the stack and writes code when it helps. At Honig Studios I shipped games, apps and web platforms, built payments across three storefronts and cut release-to-test from days to hours.",
       cv: { EN: "media/CVs/Sotiropoulos - TPM - CV(en).pdf", DE: "media/CVs/Sotiropoulos - TPM -CV(de).pdf" },
     },
     ops: {
+      facts: [[16, "", "", "years running a company"], [35, "", "", "people hired and led, from a team of 4"], [5, "€", "M", "managed for a single project"], [10, "", "+", "public funding programmes delivered"]],
       sub: ["An operations lead", "who also builds the product."],
-      lede: "Co-founder and managing director of Honig Studios for sixteen years: budgets, contracts, payroll and hiring, a team grown from 4 to 35, and 10+ public funding programmes delivered.",
+      lede: "Co-founder and managing director of Honig Studios for sixteen years, behind its games, apps and web platforms: budgets, contracts, payroll and hiring, a team grown from 4 to 35, and 10+ public funding programmes delivered.",
       cv: { EN: "media/CVs/Sotiropoulos - Operations - CV (en).pdf" },
     },
   },
