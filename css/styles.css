@@ -991,21 +991,6 @@ button {
 }
 
 
-/* Imprint: one quiet centred line below everything */
-.deep > .imprint {
-  width: fit-content;
-  max-width: var(--col);
-  margin-top: 64px;
-  font-size: 12px;
-  text-align: center;
-  color: var(--muted);
-}
-
-.imprint .label {
-  margin-right: 8px;
-  font-size: 11px;
-}
-
 @media (max-width: 860px) {
   :root {
     --section: 80px;

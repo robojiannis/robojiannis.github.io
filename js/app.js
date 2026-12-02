@@ -47,11 +47,6 @@ const view = () => data.views[viewKey()];
 
 // Email is assembled here so the address is not sitting in the HTML for scrapers.
 const EMAIL = ["robojiannis", "gmail.com"].join("@");
-// the imprint's address becomes a working link only here
-document.querySelectorAll("[data-email]").forEach((a) => {
-  a.href = `mailto:${EMAIL}`;
-  a.textContent = EMAIL;
-});
 // Email me and LinkedIn in every view: no CV downloads (the cv entries in data.js are unused).
 function actions() {
   return `<a class="btn btn-primary" href="mailto:${EMAIL}">Email me</a><a class="btn" href="https://www.linkedin.com/in/jiannissotiropoulos/" rel="noreferrer">LinkedIn</a>`;
