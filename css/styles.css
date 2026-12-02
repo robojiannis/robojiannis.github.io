@@ -786,6 +786,139 @@ button {
   color: var(--muted);
 }
 
+/* GitHub activity: a year of koi tiles, one column per week */
+.contrib {
+  margin-top: 64px;
+}
+
+.closing > .contrib {
+  width: 100%;
+  max-width: none;
+}
+
+.contrib-head {
+  display: flex;
+  min-width: 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.contrib-cap {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* the year stepper: two tiles and the year between them */
+.contrib-years {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.contrib .contrib-years .k-tile {
+  width: 24px;
+  height: 24px;
+  opacity: 1;
+  border-radius: 2px;
+  border: 0;
+  font-size: 16px;
+  cursor: pointer;
+  background: rgba(238, 232, 220, 0.08);
+  color: var(--ink);
+  transition: background-color 0.18s var(--ease);
+}
+
+.contrib .contrib-years .k-tile:hover {
+  background: linear-gradient(135deg, #8a9997, #6e7e7c);
+  color: rgba(11, 31, 37, 0.7);
+}
+
+.contrib .contrib-years .k-tile[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.contrib .contrib-years .k-tile[aria-disabled="true"]:hover {
+  background: rgba(238, 232, 220, 0.08);
+  color: var(--ink);
+}
+
+/* pond cells, no glyphs: the koi's own size (7 x 9 px); the spacing, not the cell, stretches
+   the year across the whole column */
+.contrib-grid {
+  display: grid;
+  grid-template-columns: repeat(53, 7px);
+  grid-template-rows: repeat(7, 9px);
+  grid-auto-flow: column;
+  justify-content: space-between;
+  gap: 5px 0;
+}
+
+.contrib .k-tile {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 1px;
+  font-size: 0;
+  box-shadow: none;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.contrib-grid.is-in .k-tile {
+  opacity: var(--o, 1);
+}
+
+/* quiet days are faint water cells that shimmer; busier days are koi-grey; the busiest are the
+   white of the kohaku koi. Nothing is saturated: the strip stays part of the water. */
+.contrib .c0 { --o: 0.12; background: #ece6da; }
+.contrib .c1 { --o: 0.26; background: #ece6da; }
+.contrib .c2 { --o: 0.5; background: #6e7e7c; }
+.contrib .c3 { --o: 0.8; background: #8a9997; }
+.contrib .c4 { --o: 0.92; background: #ece6da; }
+.contrib .c-none { visibility: hidden; }
+
+.contrib-grid.is-in .c0,
+.contrib-grid.is-in .c1,
+.contrib-grid.is-in .c2 {
+  animation: shimmer 5s ease-in-out var(--d, 0s) infinite alternate;
+}
+
+@keyframes shimmer {
+  to {
+    opacity: 0.08;
+  }
+}
+
+.contrib-grid [data-i]:hover {
+  animation: none;
+  opacity: 1;
+  outline: 1px solid var(--ink);
+  outline-offset: 0;
+}
+
+.contrib-key {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.contrib-key .k-tile {
+  width: 7px;
+  height: 9px;
+  opacity: var(--o, 1);
+  animation: none;
+}
+
 /* Closing */
 .closing {
   margin-top: var(--section);
@@ -938,9 +1071,25 @@ button {
     padding-left: 32px;
     font-size: 15px;
   }
+
+  /* on a phone a 5 x 7 px cell, spread over the screen width */
+  .contrib-grid {
+    grid-template-columns: repeat(53, 5px);
+    grid-template-rows: repeat(7, 7px);
+    gap: 3px 0;
+  }
+
+  .contrib-key .k-tile {
+    width: 5px;
+    height: 7px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .contrib-grid .k-tile {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

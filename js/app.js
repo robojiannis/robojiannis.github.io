@@ -1,5 +1,6 @@
 import { createAsciiReveal } from "./vendor/ascii-reveal.js";
 import { asciiSelect } from "./ascii-select.js?v=6";
+import { renderContributions } from "./contributions.js?v=5";
 
 const ROLE = { tpm: "Technical Product Manager", hop: "Head of Product", ops: "Operations" };
 const SHORT = { ...ROLE, tpm: "Technical PM" };
@@ -448,6 +449,7 @@ addEventListener("popstate", () => {
 parseQuery();
 render();
 countUp();
+renderContributions(document.getElementById("contrib"), { reduce: reduceMotion });
 frame.querySelectorAll(BLOCKS).forEach((el) => {
   el.inert = true;
   Promise.resolve(reveal.hide({ within: el, instant: true })).then(() => io.observe(el));
