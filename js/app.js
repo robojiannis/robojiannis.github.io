@@ -77,11 +77,18 @@ function visual(p) {
     : `<div class="visual"><img src="${v.src}" alt=""${v.pos ? ` style="object-position:${v.pos}"` : ""}></div>`;
 }
 
+// A text field is either one string or { all, tpm, ops, hop }: pick the active view's text,
+// falling back to "all".
+function pick(val) {
+  if (val && typeof val === "object") return val[viewKey()] ?? val.all ?? "";
+  return val;
+}
+
 function row(p) {
   const v = p.visual;
   const roles = p.roles.map((r) => SHORT[r]).join(" · ");
   const partners = p.partners && p.partners.length ? p.partners.join(" · ") : "";
-  const impact = [p.scopeNote, p.result, p.awards].filter(Boolean).join("\n\n");
+  const impact = p.impact !== undefined ? pick(p.impact) : [pick(p.scopeNote), pick(p.result), pick(p.awards)].filter(Boolean).join("\n\n");
   const press = (p.press || []).map((q) => `<blockquote><p>${esc(q.quote)}</p><cite>${esc(q.source)}</cite></blockquote>`).join("");
   return `<article class="row" data-id="${p.id}" data-video="${v && v.kind === "video" ? v.src : ""}" data-image="${v && v.kind !== "video" ? v.src : ""}" data-poster="${v ? v.poster || v.src : ""}">
     <button type="button" class="row-line" aria-expanded="false">
@@ -100,7 +107,7 @@ function row(p) {
         <div class="panel-body">
           <div class="panel-copy">
             <div class="story">${paras(p.story, "Story")}</div>
-            ${paras(p.responsibilities, "Responsibilities")}
+            ${paras(pick(p.responsibilities), "Responsibilities")}
             ${impact ? paras(impact, "Scale &amp; impact") : ""}
             ${press ? `<div class="clippings">${press}</div>` : ""}
           </div>

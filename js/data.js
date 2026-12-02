@@ -47,7 +47,11 @@ window.PORTFOLIO = {
       story:
         "whether.games is a B2B AI platform that scores inbound pitch decks against each publisher’s investment criteria, giving developers an honest, data-backed read before the pitch goes out.\n\nA hybrid-RAG pipeline (Vertex AI, TypeScript, GCP, PostgreSQL) combines full-deck context, vector retrieval and live market data. Developers get the same read, so they can change the game and the pitch instead of guessing why it was a pass.",
       responsibilities:
-        "I designed, built and launched the platform and run it in production, with automated alerting and latency checks. The first B2B accounts are onboarded and it now processes hundreds of submissions.",
+        {
+        all: "I designed, built and launched the platform and run it in production, with automated alerting and latency checks. The first B2B accounts are onboarded and it now processes hundreds of submissions.",
+        tpm: "I built the platform myself and run it in production: the LLM evaluation pipeline on Vertex AI, the Next.js app on Google Cloud, payments, and the automation for outreach and onboarding, with automated alerting and latency checks.",
+        hop: "I designed the product and made the product decisions, from the fit report developers get against a publisher’s own criteria to the first B2B accounts. I also built it and run it in production. It now processes hundreds of submissions.",
+      },
       scopeNote: null,
       partnersNote: null,
       result:null,      awards: null,
@@ -71,7 +75,18 @@ window.PORTFOLIO = {
       story:
         "The Lost Glitches is a tactical card battler built for short PvP matches. Five free starter decks get you into the fight; the 5-slot battlefield and unlockable skills are where the depth sits if you want it.",
       responsibilities:
-        "As product owner and technical product manager I coordinated ten engineers in a team of thirty-five. I directed the game, handled business development and publishing, and programmed the LiveOps backend — the stores, the economy, live operations, and streaming. I also owned the CI/CD path from local test through merge, build, and promotion onto staging and preview environments (Jenkins and custom scripting), including database updates and seed data so a test environment came up ready to play on Steam and Epic.",
+        {
+        all: "As product owner and technical product manager I coordinated ten engineers in a team of thirty-five. I directed the game, handled business development and publishing, and programmed the LiveOps backend — the stores, the economy, live operations, and streaming. I also owned the CI/CD path from local test through merge, build, and promotion onto staging and preview environments (Jenkins and custom scripting), including database updates and seed data so a test environment came up ready to play on Steam and Epic.",
+        tpm: "As Head of Product I coordinated engineering, art, game design, QA, marketing and business development, about 25 people in the product team plus 8 in business development, community and marketing. I set the technical contracts the team built against: a payment pipeline across the Xsolla web shop, our own marketplace, Steam, the game client and crypto, with signed webhooks and idempotent grants so nothing was granted twice. I wrote the load tests for full purchase flows, set up alerts on every failed transaction, and programmed the LiveOps backend. I also owned the CI/CD path from local test to staging and preview environments, with seed data so a test environment came up ready to play on Steam and Epic.",
+        ops: "As managing director and product owner I ran a 35-person team and directly managed ten engineers. I hired the team leads, who hired their own teams, and handled contracts and payroll. I ran business development and publishing and reported delivery milestones to BMWK every month, including drawdowns, and to our investors.",
+        hop: "As Head of Product I set the roadmap around engagement and retention. I directed the game across engineering, art, game design, QA and marketing, and ran business development and publishing, including the Twitch partnership. I redesigned the quest system from random daily tasks to personalised quests with difficulty ranges, tied to a seasonal cycle of tournaments, new cards and streams. I also built the LiveOps backend and the payment pipeline.",
+      },
+      impact: {
+        all: "A live game with thirty-five of us. Development started in 2022, we released in 2025 and continued live ops until August 2026.\n\nWe were competing with AAA games for the same players. A strategic partnership with Twitch, listening to the community, and choosing which features to ship got us to 300,000 registered users, and a peak of 10,000 daily players.",
+        tpm: "Development started in 2022, we released in 2025 and ran live ops until August 2026. 300,000 registered users and a peak of 10,000 daily players. Purchases across all storefronts reconciled automatically.",
+        ops: "Development started in 2022, we released in 2025 and ran live ops until August 2026. Funded with BMWK money and equity investment, €5M in funding from publishing and public and private agreements. 300,000 registered users and a peak of 10,000 daily players.",
+        hop: "Development started in 2022, we released in 2025 and ran live ops until August 2026. We were competing with AAA games for the same players. 300,000 registered users and a peak of 10,000 daily players. €5M in funding from publishing and public and private agreements.",
+      },
       scopeNote: "A live game with thirty-five of us. Development started in 2022, we released in 2025 and continued live ops until August 2026.",
       partnersNote: "BMWK funded the production, along with equity investors.",
       result:
@@ -97,7 +112,11 @@ window.PORTFOLIO = {
       story:
         "You want to rethink a library — maybe even rebuild it — and you want the people who use it in the room. hochdrei – Visionenspiel is a browser game the Kulturstiftung des Bundes made for that: library teams, administrations, and citizens sit together and turn scattered wishes into one shared concept.\n\nYou book a slot, send a link, and meet in the browser for about two hours, webcam and microphone on. The game walks the group from rough ideas — how the place should look, what it should do, how it should feel — to a plan you can download and keep using. Desktop only; phones and tablets stay out.",
       responsibilities:
-        "I was the product owner and technical product manager, and I programmed it. I worked iteratively, with rapid prototypes, so the tool could change as we learned what actually happened in the room.",
+        {
+        all: "I was the product owner and technical product manager, and I programmed it. I worked iteratively, with rapid prototypes, so the tool could change as we learned what actually happened in the room.",
+        tpm: "I was the technical product manager, and I programmed it. I worked iteratively, with rapid prototypes, so the tool could change as we learned what actually happened in the room.",
+        hop: "As Head of Product I owned the product and programmed it. I worked iteratively with the partner libraries, with rapid prototypes, so the tool could change as we learned what actually happened in the room.",
+      },
       scopeNote:
         "We spent a year and a half developing and testing it. The partner libraries we worked with asked for an intentionally simple design — they wanted the focus on the conversation and the ideation, not the interface. It launched on 24 October 2022, the German Day of Libraries.\n\nLibraries across Germany use the page as a foundation for their workshops.",
       partnersNote:
@@ -150,7 +169,11 @@ window.PORTFOLIO = {
       story:
         "Ooigo is a children’s audiobook app we built for Sony Music. It connects to Spotify or Apple Music and recommends stories by age and interest. The app remembers favourite series, continues where listening stopped, and suggests series that fit the child’s profile.\n\nChildren can search for series and episodes; if a result leaves the preset profile, a parental gate kicks in.",
       responsibilities:
-        "As product owner and technical product manager I coordinated four other engineers from the first idea through after launch, and I sat with Sony’s Head of New Business the whole way. I built the backend APIs, streaming (Spotify, Apple Music, Deezer, Napster) connections, and the recommendation algorithms.",
+        {
+        all: "As product owner and technical product manager I coordinated four other engineers from the first idea through after launch, and I sat with Sony’s Head of New Business the whole way. I built the backend APIs, streaming (Spotify, Apple Music, Deezer, Napster) connections, and the recommendation algorithms.",
+        tpm: "As technical product manager I coordinated four other engineers from the first idea through after launch. I built the backend APIs, the streaming connections (Spotify, Apple Music, Deezer, Napster) and the recommendation algorithms.",
+        hop: "As Head of Product I took Ooigo from the first idea through after launch, with four other engineers, and I sat with Sony’s Head of New Business the whole way. I also built the backend APIs, the streaming connections (Spotify, Apple Music, Deezer, Napster) and the recommendation algorithms.",
+      },
       scopeNote: "A live product with eight of us, from 2017 to 2020.",
       partnersNote: "Sony Music was the partner.",
       result:
@@ -175,7 +198,7 @@ window.PORTFOLIO = {
       name: "Kunstlabore",
       org: "honig",
       type: "hired",
-      roles: ["tpm","hop"],
+      roles: ["tpm","hop","ops"],
       kind: "web",
       outcome: "Platform and workbook so teachers can bring art methods into class",
       card: {"impact": "Workshops with teachers and artists produced the platform and a workbook teachers use to run the methods in their own classes.", "did": "Product owner and engineer. I led a team of five, coordinated six partner teams from schools, education and art, and owned the concept and the code.", "story": "The record of three years of five art groups working in schools. Made with Mutik, funded by Stiftung Mercator.", "stat": "6", "statLabel": "partner teams from schools, education and art", "role": "Product owner and engineer. I led a team of five and owned the concept and the code."},
@@ -188,7 +211,12 @@ window.PORTFOLIO = {
       story:
         "Make more art at school. Art and creative thinking are fundamental building blocks of a child’s education, but bringing the artistic method into schools is a complicated task. For three years, five art groups — fine arts, literature, music, dance and theater — worked with schools to develop formats and methods for qualitative art in the classroom.\n\nKunstlabore is the online platform documenting that work, made to inspire educators and artists to work together.",
       responsibilities:
-        "As product owner and software engineer I led a team of five and coordinated six other teams from schools, education, and art — people who were not tech-savvy. I owned the digital concept and the code, and ran workshops and iterations with those partners until educators could use the site and a workbook to carry the methods into their own classrooms.",
+        {
+        all: "As product owner and software engineer I led a team of five and coordinated six other teams from schools, education, and art — people who were not tech-savvy. I owned the digital concept and the code, and ran workshops and iterations with those partners until educators could use the site and a workbook to carry the methods into their own classrooms.",
+        tpm: "As product owner and software engineer I owned the digital concept and the code, with a team of five. I ran workshops and iterations with six partner teams from schools, education and art until educators could use the site and a workbook in their own classrooms.",
+        hop: "As product owner I led a team of five and coordinated six partner teams from schools, education and art, people who were not tech-savvy. I owned the concept, ran the workshops and iterations, and shipped a site and a workbook teachers use to carry the methods into their own classes.",
+        ops: "I led a team of five and coordinated six partner teams from schools, education and art, people who were not tech-savvy. I ran the workshops and iterations with them, together with Mutik, until educators could use the site and a workbook in their own classrooms.",
+      },
       scopeNote:
         "An arts-education platform with five of us, from 2018 to 2019. Multiple workshops and iterations led to a workbook so teachers across the country could replicate the methods for teaching art in schools.",
       partnersNote:
@@ -202,7 +230,7 @@ window.PORTFOLIO = {
       name: "El Hijo",
       org: "honig",
       type: "own",
-      roles: ["hop","tpm","ops"],
+      roles: ["hop","ops"],
       kind: "game",
       outcome: "8 platforms with THQ Nordic, Gamescom Best Indie",
       card: {"stat": "8", "statLabel": "platforms at launch, published by THQ Nordic", "role": "Product owner and technical product manager for a team of 16, coordinating 6 engineers.", "impact": "Released in 2020 on eight platforms at once, published by THQ Nordic.", "did": "Owned business development and funding with Medienboard and Nordmedia, and the release-to-test CI/CD loop across Steam, Epic, GOG, Switch, Xbox, PlayStation and Stadia, cutting it from days to hours.", "story": "A spaghetti-western stealth game: a boy escapes a monastery to find his mother."},
@@ -215,7 +243,16 @@ window.PORTFOLIO = {
       story:
         "El Hijo is a spaghetti western, an indie stealth game set in a mythical place that resembles the American west as we know it from Sergio Leone: gangs of outlaws, shady saloons, and desert landscapes, all served with a helping of sarcasm and irony. The journey begins when a farmer and her son El Hijo are attacked by bandits who raze their farm. The mother, confronted with a difficult choice, leaves El Hijo with a group of old monks at a secluded monastery. El Hijo decides the monastic life is not for him, and he escapes.\n\nYou sneak through three environments — a remote monastery, a harsh stretch of desert, and a frontier town rife with crime — and in each one El Hijo has to contend with different opponents. Progress means combining stealth and puzzle-solving into a mischievous master plan, and the further he goes, the more complex those combinations become.",
       responsibilities:
-        "As product owner and technical product manager I coordinated six engineers from first concept through launch and beyond, and owned business development and funding. I also owned the release-to-test CI/CD loop across Steam, Epic, GOG, Switch, Xbox, PlayStation, Apple TV, and Google Stadia (Jenkins and custom scripting), and brought that time down from days to a few hours.",
+        {
+        all: "As product owner and technical product manager I coordinated six engineers from first concept through launch and beyond, and owned business development and funding. I also owned the release-to-test CI/CD loop across Steam, Epic, GOG, Switch, Xbox, PlayStation, Apple TV, and Google Stadia (Jenkins and custom scripting), and brought that time down from days to a few hours.",
+        ops: "As product owner I led six engineers from first concept through launch and beyond, and owned business development and funding with Medienboard and Nordmedia. I worked with THQ Nordic Mobile (HandyGames) as publisher across eight platform releases.",
+        hop: "As Head of Product I took El Hijo from first concept through launch and beyond. I owned the product with a team of six engineers, business development and funding, and the publishing partnership with THQ Nordic Mobile, and I built the release pipeline that got it onto eight platforms.",
+      },
+      impact: {
+        all: "A console, streaming, and PC game with sixteen of us, from 2016 until it released in 2020.\n\nIt took Gamescom 2019 Best Indie Game, the Deutscher Computerspielpreis 2021 for best Family Game, and Apple TV Game of the Year 2022.",
+        ops: "From 2016 to its release on December 3, 2020. Published by THQ Nordic Mobile, with additional funding from Medienboard and Nordmedia. Gamescom 2019 Best Indie Game, Deutscher Computerspielpreis 2021.",
+        hop: "Released on December 3, 2020 on eight platforms: Steam, Epic, GOG, Switch, Xbox, PlayStation, Stadia and Apple TV. Gamescom 2019 Best Indie Game, Deutscher Computerspielpreis 2021, Apple TV Game of the Year 2022.",
+      },
       scopeNote: "A console, streaming, and PC game with sixteen of us, from 2016 until it released in 2020.",
       partnersNote: "THQ Nordic Mobile published it, with additional funding from Medienboard and Nordmedia.",
       result: null,
@@ -267,7 +304,10 @@ window.PORTFOLIO = {
       story:
         "Richard is a little sparrow who is convinced he is a stork. The 3D cinema film follows him, Olga, Kiki, and a flock of pigeons. The companion app puts those same characters on iOS and Android — games and playful features, built in Unity from the film’s 3D world.",
       responsibilities:
-        "As product owner I led a team of twelve. I owned production and funding of the companion app — scoping the mobile experience from the cinema world, coordinating delivery on iOS and Android with the film partners, and securing Medienboard funding — while programming and game design sat with others on the team.",
+        {
+        all: "As product owner I led a team of twelve. I owned production and funding of the companion app — scoping the mobile experience from the cinema world, coordinating delivery on iOS and Android with the film partners, and securing Medienboard funding — while programming and game design sat with others on the team.",
+        hop: "As product owner I led a team of twelve and scoped the mobile experience from the cinema world, then delivered it on iOS and Android with the film partners. Programming and game design sat with others on the team.",
+      },
       scopeNote: "A 3D Unity game app — cinema assets cut down for phones — with twelve of us, in 2017.",
       partnersNote:
         "We made this with Knudsen & Streuber Medienmanufaktur, with funding from Medienboard.",
@@ -366,8 +406,17 @@ window.PORTFOLIO = {
       story:
         "On a perfectly normal, totally magical hill stands a very special apple tree, full of confetti blossom, autumn leaves and rosy apples all at the same time. Beneath the apple tree lives a very small and very curious young snail called Milli. She is the only snail on Apple-Tree Hill, and when we first meet her she is not sure what it means to be a snail. She is very slow, she knows that much.\n\nBut Milli is also inquisitive, and it is her constant need to understand the world around her that fuels her adventures. When she sees Harry the Stag Beetle’s magnificent antlers, she doesn’t think “oh, that’s interesting.” She thinks: I wonder what it would be like to have antlers like that? And thus another adventure begins.",
       responsibilities:
-        "As product owner and software engineer I led a team of six. I programmed the app, handled business development and funding, and published it on the iOS and Android stores.",
-      scopeNote: "An original children’s app with six of us, from 2014 to 2015. I coordinated the efforts that resulted in selling the distribution rights to a major publisher.",
+        {
+        all: "As product owner and software engineer I led a team of six. I programmed the app, handled business development and funding, and published it on the iOS and Android stores.",
+        tpm: "As software engineer and product owner I programmed the app and published it on the iOS and Android stores, with a team of six.",
+        hop: "As product owner I led a team of six and took Milli from the original idea to the iOS and Android stores. I programmed the app and handled business development and funding.",
+        ops: "As product owner I led a team of six and handled business development and funding. I coordinated the efforts that ended in selling the distribution rights to mixtvision, and I published the app on iOS and Android.",
+      },
+      scopeNote: {
+        all: "An original children’s app with six of us, from 2014 to 2015. I coordinated the efforts that resulted in selling the distribution rights to a major publisher.",
+        tpm: "An original children’s app with six of us, from 2014 to 2015.",
+        ops: "An original children’s app with six of us, from 2014 to 2015. The distribution rights were sold to mixtvision.",
+      },
       partnersNote: "Medienboard and MFG funded it.",
       result: null,
       awards:
