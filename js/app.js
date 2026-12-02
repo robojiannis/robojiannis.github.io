@@ -128,7 +128,7 @@ function render() {
   rowsEl.innerHTML = matching.length
     ? matching.map(row).join("")
     : `<p class="empty">No projects match these filters.</p>`;
-  countEl.textContent = `${matching.length} project${matching.length === 1 ? "" : "s"}`;
+  countEl.textContent = `${matching.length} featured project${matching.length === 1 ? "" : "s"}`;
   tableHead.hidden = !matching.length;
   roleDD.set(state.roles);
   typeDD.set(state.kinds);
