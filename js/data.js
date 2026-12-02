@@ -99,7 +99,7 @@ window.PORTFOLIO = {
       name: "hochdrei – Visionenspiel",
       org: "honig",
       type: "hired",
-      roles: ["tpm","hop"],
+      roles: ["tpm"],
       kind: "web",
       outcome: "Used by libraries across Germany for their workshops",
       card: {"impact": "Launched on German Library Day, 24 October 2022, after eighteen months of building and testing. Libraries across Germany run their workshops on it.", "did": "Product owner and technical product manager. I programmed it and iterated on rapid prototypes with the partner libraries.", "story": "A browser game where library teams and citizens spend two hours turning scattered wishes into one plan. Commissioned by the Kulturstiftung des Bundes, concept by Die Baupiloten."},
@@ -111,11 +111,9 @@ window.PORTFOLIO = {
       team: null,
       story:
         "You want to rethink a library — maybe even rebuild it — and you want the people who use it in the room. hochdrei – Visionenspiel is a browser game the Kulturstiftung des Bundes made for that: library teams, administrations, and citizens sit together and turn scattered wishes into one shared concept.\n\nYou book a slot, send a link, and meet in the browser for about two hours, webcam and microphone on. The game walks the group from rough ideas — how the place should look, what it should do, how it should feel — to a plan you can download and keep using. Desktop only; phones and tablets stay out.",
-      responsibilities:
-        {
-        all: "I was the product owner and technical product manager, and I programmed it. I worked iteratively, with rapid prototypes, so the tool could change as we learned what actually happened in the room.",
-        tpm: "I was the technical product manager, and I programmed it. I worked iteratively, with rapid prototypes, so the tool could change as we learned what actually happened in the room.",
-        hop: "As Head of Product I owned the product and programmed it. I worked iteratively with the partner libraries, with rapid prototypes, so the tool could change as we learned what actually happened in the room.",
+      responsibilities: {
+        all: "I was the product owner and technical product manager. I programmed the frontend and managed two other engineers who worked on the backend and the media server. I worked iteratively, with rapid prototypes, so the tool could change based on user feedback.",
+        tpm: "I was the technical product manager. I programmed the frontend and managed two other engineers who worked on the backend and the media server. I worked iteratively, with rapid prototypes, so the tool could change based on user feedback.",
       },
       scopeNote:
         "We spent a year and a half developing and testing it. The partner libraries we worked with asked for an intentionally simple design — they wanted the focus on the conversation and the ideation, not the interface. It launched on 24 October 2022, the German Day of Libraries.\n\nLibraries across Germany use the page as a foundation for their workshops.",
@@ -210,12 +208,11 @@ window.PORTFOLIO = {
       team: "5",
       story:
         "Make more art at school. Art and creative thinking are fundamental building blocks of a child’s education, but bringing the artistic method into schools is a complicated task. For three years, five art groups — fine arts, literature, music, dance and theater — worked with schools to develop formats and methods for qualitative art in the classroom.\n\nKunstlabore is the online platform documenting that work, made to inspire educators and artists to work together.",
-      responsibilities:
-        {
+      responsibilities: {
         all: "As product owner and software engineer I led a team of five and coordinated six other teams from schools, education, and art — people who were not tech-savvy. I owned the digital concept and the code, and ran workshops and iterations with those partners until educators could use the site and a workbook to carry the methods into their own classrooms.",
         tpm: "As product owner and software engineer I owned the digital concept and the code, with a team of five. I ran workshops and iterations with six partner teams from schools, education and art until educators could use the site and a workbook in their own classrooms.",
         hop: "As product owner I led a team of five and coordinated six partner teams from schools, education and art, people who were not tech-savvy. I owned the concept, ran the workshops and iterations, and shipped a site and a workbook teachers use to carry the methods into their own classes.",
-        ops: "I led a team of five and coordinated six partner teams from schools, education and art, people who were not tech-savvy. I ran the workshops and iterations with them, together with Mutik, until educators could use the site and a workbook in their own classrooms.",
+        ops: "I led a team of five and coordinated six partner teams from schools, education and art, people who were not tech-savvy. I owned the budget, the time allocation, the roadmap with prototypes and iterations, and planned and ran the workshops with them, together with Mutik, until educators could use the site and a workbook in their own classrooms.",
       },
       scopeNote:
         "An arts-education platform with five of us, from 2018 to 2019. Multiple workshops and iterations led to a workbook so teachers across the country could replicate the methods for teaching art in schools.",
@@ -303,10 +300,10 @@ window.PORTFOLIO = {
       team: "12",
       story:
         "Richard is a little sparrow who is convinced he is a stork. The 3D cinema film follows him, Olga, Kiki, and a flock of pigeons. The companion app puts those same characters on iOS and Android — games and playful features, built in Unity from the film’s 3D world.",
-      responsibilities:
-        {
+      responsibilities: {
         all: "As product owner I led a team of twelve. I owned production and funding of the companion app — scoping the mobile experience from the cinema world, coordinating delivery on iOS and Android with the film partners, and securing Medienboard funding — while programming and game design sat with others on the team.",
-        hop: "As product owner I led a team of twelve and scoped the mobile experience from the cinema world, then delivered it on iOS and Android with the film partners. Programming and game design sat with others on the team.",
+        hop: "As product owner I led a team of twelve and scoped the mobile experience from the cinema world, then delivered it on iOS and Android with the film partners.",
+        ops: "As product owner I led a team of twelve. I owned production and funding of the companion app, coordinated delivery on iOS and Android with the film partners, and secured the Medienboard funding.",
       },
       scopeNote: "A 3D Unity game app — cinema assets cut down for phones — with twelve of us, in 2017.",
       partnersNote:
@@ -405,12 +402,11 @@ window.PORTFOLIO = {
       team: "6",
       story:
         "On a perfectly normal, totally magical hill stands a very special apple tree, full of confetti blossom, autumn leaves and rosy apples all at the same time. Beneath the apple tree lives a very small and very curious young snail called Milli. She is the only snail on Apple-Tree Hill, and when we first meet her she is not sure what it means to be a snail. She is very slow, she knows that much.\n\nBut Milli is also inquisitive, and it is her constant need to understand the world around her that fuels her adventures. When she sees Harry the Stag Beetle’s magnificent antlers, she doesn’t think “oh, that’s interesting.” She thinks: I wonder what it would be like to have antlers like that? And thus another adventure begins.",
-      responsibilities:
-        {
+      responsibilities: {
         all: "As product owner and software engineer I led a team of six. I programmed the app, handled business development and funding, and published it on the iOS and Android stores.",
         tpm: "As software engineer and product owner I programmed the app and published it on the iOS and Android stores, with a team of six.",
         hop: "As product owner I led a team of six and took Milli from the original idea to the iOS and Android stores. I programmed the app and handled business development and funding.",
-        ops: "As product owner I led a team of six and handled business development and funding. I coordinated the efforts that ended in selling the distribution rights to mixtvision, and I published the app on iOS and Android.",
+        ops: "As product owner I led a team of six. I brought the app to festivals, negotiated with publishers, won two funding applications, built roadmaps with marketing and stayed on top of the budget. The efforts ended in selling the distribution rights to mixtvision, and I published the app on iOS and Android.",
       },
       scopeNote: {
         all: "An original children’s app with six of us, from 2014 to 2015. I coordinated the efforts that resulted in selling the distribution rights to a major publisher.",
