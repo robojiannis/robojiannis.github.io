@@ -1014,7 +1014,7 @@ button {
   }
 
   .row-line .name-cell {
-    flex: 1;
+    flex: 0 1 auto; /* hug the text, so the blur does too */
   }
 
   .row-line > .muted {
