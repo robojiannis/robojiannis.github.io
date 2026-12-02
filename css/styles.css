@@ -233,13 +233,21 @@ button {
   justify-self: start;
 }
 
-/* facts and career: text wraps to the grid cell, so the patch read as a block.
-   Lighter tint, and a feather that is wide relative to the patch. */
+/* facts and career: the text wraps to its grid cell, so a blur patch reads as a box.
+   No patch here: a dark glow hugs the letters instead. */
+.facts .scrim-tight::before,
+.career .scrim-tight::before {
+  display: none;
+}
+
 .facts .scrim-tight,
 .career .scrim-tight {
-  --sx: 30px;
-  --sy: 24px;
-  --tint: rgba(11, 31, 37, 0.32);
+  text-shadow:
+    0 0 3px rgba(5, 14, 18, 1),
+    0 0 8px rgba(5, 14, 18, 0.95),
+    0 0 16px rgba(5, 14, 18, 0.9),
+    0 0 30px rgba(5, 14, 18, 0.75),
+    0 0 50px rgba(5, 14, 18, 0.5);
 }
 
 .scrim::before {
