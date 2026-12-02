@@ -325,6 +325,8 @@ button {
 
 /* Role and type: two compact multiselects beside the project count */
 .filters {
+  position: relative;
+  z-index: 30; /* above the project rows (z-index 1, 6 on hover), so an open list is never painted under them */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
