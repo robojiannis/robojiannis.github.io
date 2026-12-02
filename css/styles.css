@@ -233,13 +233,10 @@ button {
   justify-self: start;
 }
 
-/* facts and career: text wraps to the grid cell, so the patch read as a block.
-   Lighter tint, and a feather that is wide relative to the patch. */
-.facts .scrim-tight,
-.career .scrim-tight {
-  --sx: 30px;
-  --sy: 24px;
-  --tint: rgba(11, 31, 37, 0.32);
+/* facts and career: no blur patch; the koi fade under each text line instead (see dim in app.js) */
+.facts .scrim-tight::before,
+.career .scrim-tight::before {
+  display: none;
 }
 
 .scrim::before {

@@ -764,10 +764,12 @@
       touched.length = 0;
       shade.fill(0);
       /* Koi fade under the title and ease back in around it: a clear space for the clock, and the letters take on their colour. */
-      const box = opts.dim ? opts.dim() : null, pad = cw * 8;
-      const dimAt = box ? (x, y) => {
-        const d = Math.hypot(Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom));
-        return 0.1 + 0.9 * sstep(0, pad, d);
+      /* local change: dim() may return several boxes; koi fade under each, soft edges, no single block */
+      const dv = opts.dim ? opts.dim() : null, boxes = dv ? (Array.isArray(dv) ? dv : [dv]) : [], pad = cw * (opts.dimPad || 8), floor = opts.dimFloor ?? 0.1;
+      const dimAt = boxes.length ? (x, y) => {
+        let d = 1e9;
+        for (const box of boxes) d = Math.min(d, Math.hypot(Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom)));
+        return floor + (1 - floor) * sstep(0, pad, d);
       } : () => 1;
       const order = fish.filter(f => f.seen > 0).sort((a, b) => a.depth - b.depth);
       for (const f of order) rasterize(f, dimAt);

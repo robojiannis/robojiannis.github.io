@@ -329,8 +329,21 @@ const pond = window.AsciiKoi.createPond({
   // koiLight is the plain fish's body: a muted grey-green, so the school stays in the background
   // dot is the water's texture (caustics, sparkles, wakes): the reference's cream, independent of the muted fish
   palette: () => ({ water: "#0b1f25", ink: "#eee8dc", accent: "#e8784f", koiLight: "#6e7e7c", koiDark: "#3a3632", dot: "#ece6da", dark: true }),
-  // no dim box: the library fades koi under a whole rectangle, which reads as a dark block behind the claim;
-  // the letters' own glow is enough to keep them readable
+  dimPad: 8,
+  dimFloor: 0.12,
+  dim: () => {
+    const out = [];
+    for (const el of document.querySelectorAll(".facts .scrim-tight, .career .scrim-tight")) {
+      const rg = document.createRange();
+      rg.selectNodeContents(el);
+      for (const r of rg.getClientRects()) {
+        if (r.width < 2 || r.bottom < 0 || r.top > innerHeight) continue;
+        out.push({ left: r.left * POND_SCALE, right: r.right * POND_SCALE, top: r.top * POND_SCALE, bottom: r.bottom * POND_SCALE });
+      }
+    }
+    return out;
+  },
+  // koi fade under each text line of the stats and career (soft edges, no box); the claim keeps its own glow
 });
 const fit = () => pond.size(innerWidth * POND_SCALE, innerHeight * POND_SCALE);
 fit();
