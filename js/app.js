@@ -52,13 +52,9 @@ document.querySelectorAll("[data-email]").forEach((a) => {
   a.href = `mailto:${EMAIL}`;
   a.textContent = EMAIL;
 });
+// Email me and LinkedIn in every view: no CV downloads (the cv entries in data.js are unused).
 function actions() {
-  const cv = view().cv;
-  const cvLinks = cv
-    ? Object.entries(cv).map(([lang, href], i) =>
-        `<a class="btn${i ? " btn-quiet" : ""}" href="${encodeURI(href)}" download aria-label="${ROLE[viewKey()]} CV, PDF, ${lang}">${i ? lang : `Download CV · ${lang}`}</a>`).join("")
-    : `<a class="btn" href="https://www.linkedin.com/in/jiannissotiropoulos/" rel="noreferrer">LinkedIn</a>`;
-  return `<a class="btn btn-primary" href="mailto:${EMAIL}">Email me</a>${cvLinks}`;
+  return `<a class="btn btn-primary" href="mailto:${EMAIL}">Email me</a><a class="btn" href="https://www.linkedin.com/in/jiannissotiropoulos/" rel="noreferrer">LinkedIn</a>`;
 }
 
 // The detail view, as on the earlier site: story, responsibilities, scale & impact and press
