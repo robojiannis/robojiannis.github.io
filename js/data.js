@@ -25,8 +25,8 @@ window.PORTFOLIO = {
     },
     ops: {
       facts: [[16, "", "", "years running a company"], [35, "", "", "people hired and led, from a team of 4"], [5, "€", "M", "managed for a single project"], [10, "", "+", "public funding programmes delivered"]],
-      sub: ["An operations manager", "who also codes and leads the product."],
-      subDe: ["Ein Operations Manager,", "der auch programmiert und das Produkt leitet."],
+      sub: ["An operations lead", "who also codes and steers the product."],
+      subDe: ["Ein Operations Lead,", "der auch programmiert und das Produkt leitet."],
       lede: "Co-founder and managing director of Honig Studios for sixteen years, behind its games, apps and web platforms: budgets, contracts, payroll and hiring, a team grown from 4 to 35, and 10+ public funding programmes delivered.",
       cv: { EN: "media/CVs/Sotiropoulos - Operations - CV (en).pdf" },
     },
