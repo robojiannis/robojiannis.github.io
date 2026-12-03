@@ -1127,7 +1127,7 @@ button {
   min-height: 0;
   height: 396px;
   margin: 0;
-  padding: 64px 72px 0;
+  padding: 64px 72px 0 228px; /* left edge = the CV body text in Google Docs when the banner spans the page */
 }
 .banner #banner-sub {
   display: block;

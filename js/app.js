@@ -328,7 +328,7 @@ const canvas = document.getElementById("pond");
 const POND_SCALE = 1.5;
 const claimEl = document.getElementById("claim");
 // Banner koi heads as fractions of the stage; the first (the kohaku) is bottom right, the rest are spread clear of each other.
-const BANNER_SPOTS = [[0.92, 0.8], [0.08, 0.9], [0.32, 0.92], [0.55, 0.66], [0.46, 0.1], [0.84, 0.22]];
+const BANNER_SPOTS = [[0.92, 0.8], [0.08, 0.9], [0.32, 0.92], [0.55, 0.66], [0.84, 0.22]];
 const pond = window.AsciiKoi.createPond({
   canvas,
   most: BANNER ? BANNER_SPOTS.length : 14,
