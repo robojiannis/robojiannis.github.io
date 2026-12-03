@@ -133,35 +133,25 @@ button {
   z-index: 1;
 }
 
-/* Header and claim share the column */
-.top,
 .surface {
   width: var(--col);
   margin: 0 auto;
 }
 
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 16px;
-  padding-top: 28px;
-}
-
+/* The name is the eyebrow of the claim: plain, readable sans, close above it */
 .name {
-  font: 400 var(--t-name) / 1.1 var(--serif);
-}
-
-.meta {
-  font-size: 14px;
-  color: var(--muted);
+  align-self: flex-start;
+  margin-bottom: 14px;
+  font: 500 20px / 1.25 var(--sans);
+  letter-spacing: 0.01em;
+  color: var(--ink);
 }
 
 /* Clear water: the claim, with room for koi to pass around it */
 .surface {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   min-height: min(52vh, 520px);
   padding: 48px 0 64px;
 }
@@ -1026,8 +1016,8 @@ button {
     --col: calc(100% - 32px);
   }
 
-  .top {
-    padding-top: 20px;
+  .name {
+    font-size: 17px;
   }
 
   .surface {
@@ -1083,5 +1073,83 @@ button {
 
   .row-years {
     max-height: 3.2em;
+  }
+}
+
+/* ?type=banner is the light version: white water, dark ink */
+.banner {
+  --pond: #ffffff;
+  --ink: #10181b;
+  --body: #2e3638;
+  --muted: #6b7275;
+  --accent: #c4502a;
+  --title-from: #0b1f25;
+  --title-to: #4a5558;
+  color-scheme: light;
+}
+.banner .claim-veil {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ?type=banner: a 1584x396 stage with the name, the role's claim and the pond; nothing else */
+#banner-sub {
+  display: none;
+}
+.banner,
+.banner body {
+  overflow: hidden;
+}
+.banner .pond,
+.banner .frame {
+  width: 1584px;
+  height: 396px;
+}
+.banner .pond {
+  position: absolute;
+}
+.banner .pond,
+.banner .frame {
+  transform: scale(var(--bs, 1));
+  transform-origin: 0 0;
+}
+.banner .frame {
+  overflow: hidden;
+}
+.banner .name {
+  display: none;
+}
+.banner .frame > :not(.surface) {
+  display: none;
+}
+.banner .surface {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  height: 396px;
+  margin: 0;
+  padding: 64px 72px 0;
+}
+.banner #banner-sub {
+  display: block;
+  max-width: none;
+  margin-top: 22px;
+  text-wrap: wrap;
+}
+.banner #banner-sub em {
+  display: block;
+}
+#banner-save {
+  display: none;
+}
+.banner #banner-save {
+  display: block;
+  position: absolute;
+  top: calc(396px * var(--bs, 1) + 16px);
+  left: 16px;
+  cursor: pointer;
+}
+@media print {
+  .banner #banner-save {
+    display: none;
   }
 }

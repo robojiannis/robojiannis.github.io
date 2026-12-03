@@ -10,6 +10,11 @@ const OLD_ROLE = { technical: "tpm", solutions: "tpm", programming: "tpm", produ
 
 const data = window.PORTFOLIO;
 const byId = new Map(data.projects.map((p) => [p.id, p]));
+// ?type=banner[&lang=de]: a 1584x396 profile banner (name, the role's claim, koi swimming; space freezes it); see css .banner
+const LANG_DE = new URLSearchParams(location.search).get("lang") === "de";
+if (LANG_DE) document.documentElement.lang = "de";
+const BANNER = document.documentElement.classList.contains("banner");
+const BANNER_W = 1584, BANNER_H = 396;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ledeEl = document.getElementById("lede-role");
 const factsEl = document.getElementById("facts");
@@ -118,6 +123,8 @@ function render() {
 
   const [sub, subEm] = view().sub;
   subEl.innerHTML = `${esc(sub)} <em>${esc(subEm)}</em>`;
+  const [bSub, bSubEm] = (BANNER && LANG_DE && view().subDe) || view().sub;
+  document.getElementById("banner-sub").innerHTML = `${esc(bSub)} <em>${esc(bSubEm)}</em>`;
   // "Honig Studios" links to the studio's site, as whether.games does in the same paragraph
   factsEl.innerHTML = view().facts
     .map(([n, pre, suf, text]) => `<li class="scrim scrim-tight"><b data-count="${n}" data-prefix="${pre}" data-suffix="${suf}">${pre}${n}${suf}</b><span>${esc(text)}</span></li>`)
@@ -320,15 +327,19 @@ const canvas = document.getElementById("pond");
 // The pond is simulated larger than the screen and drawn scaled down: smaller koi, more of them.
 const POND_SCALE = 1.5;
 const claimEl = document.getElementById("claim");
+// Banner koi heads as fractions of the stage; the first (the kohaku) is bottom right, the rest are spread clear of each other.
+const BANNER_SPOTS = [[0.92, 0.8], [0.08, 0.9], [0.32, 0.92], [0.55, 0.66], [0.46, 0.1], [0.84, 0.22]];
 const pond = window.AsciiKoi.createPond({
   canvas,
-  most: 14,
+  most: BANNER ? BANNER_SPOTS.length : 14,
   water: 2, // the pond is drawn at 2/3 scale, so its water texture needs more strength to read
   dpr: () => Math.min(devicePixelRatio || 1, 2) / POND_SCALE,
   reduce: reduceMotion,
   // koiLight is the plain fish's body: a muted grey-green, so the school stays in the background
   // dot is the water's texture (caustics, sparkles, wakes): the reference's cream, independent of the muted fish
-  palette: () => ({ water: "#0b1f25", ink: "#eee8dc", accent: "#e8784f", koiLight: "#6e7e7c", koiDark: "#3a3632", dot: "#ece6da", dark: true }),
+  palette: () => (BANNER
+    ? { water: "#ffffff", ink: "#10181b", accent: "#e8784f", koiLight: "#b4bfbd", koiDark: "#3a3632", dot: "#10181b", dark: false }
+    : { water: "#0b1f25", ink: "#eee8dc", accent: "#e8784f", koiLight: "#6e7e7c", koiDark: "#3a3632", dot: "#ece6da", dark: true }),
   dimPad: 8,
   dimFloor: 0.12,
   dim: () => {
@@ -345,7 +356,10 @@ const pond = window.AsciiKoi.createPond({
   },
   // koi fade under each text line of every .scrim group, the filters and the contribution grid (soft edges, no box); the claim keeps its own glow
 });
-const fit = () => pond.size(innerWidth * POND_SCALE, innerHeight * POND_SCALE);
+// The 1584x396 stage is scaled to the window's width, so any window shows the whole banner.
+const bannerScale = () => document.documentElement.style.setProperty("--bs", innerWidth / BANNER_W);
+if (BANNER) bannerScale();
+const fit = () => (BANNER ? pond.size(BANNER_W * POND_SCALE, BANNER_H * POND_SCALE) : pond.size(innerWidth * POND_SCALE, innerHeight * POND_SCALE));
 fit();
 pond.start(); // with reduce set, it draws one still frame
 // One fish: every koi plain and muted, except the first (always in the pond), which keeps its kohaku
@@ -358,22 +372,26 @@ pond.fish.forEach((f, i) => {
     f.marks = { red: [], black: [] };
   }
 });
+// shortcut: moves the heads straight in the vendored pond's fish objects (nx, ny are fractions of its size); fine for a still frame.
+if (BANNER) pond.fish.forEach((f, i) => BANNER_SPOTS[i] && ([f.nx, f.ny] = BANNER_SPOTS[i]));
 // Keep the kohaku koi on screen: the pond wraps a koi that swims off an edge, so when this one nears
 // an edge it is given a point near the middle to swim to (the library's own seek steering).
 const star = pond.fish[0];
+// In the banner it stays in the right part: x 0.72 to 0.96 of the stage.
+const KEEP = BANNER ? { x0: 0.72, x1: 0.96, y0: 0.18, y1: 0.85, tx: 0.78, tw: 0.12, ty: 0.3, th: 0.4 } : { x0: 0.14, x1: 0.86, y0: 0.14, y1: 0.86, tx: 0.3, tw: 0.4, ty: 0.3, th: 0.4 };
 if (!reduceMotion)
   setInterval(() => {
     if (star.seekUntil > pond.time) return;
-    if (star.nx > 0.14 && star.nx < 0.86 && star.ny > 0.14 && star.ny < 0.86) return;
-    const w = innerWidth * POND_SCALE, h = innerHeight * POND_SCALE;
-    star.seekX = w * (0.3 + Math.random() * 0.4);
-    star.seekY = h * (0.3 + Math.random() * 0.4);
+    if (star.nx > KEEP.x0 && star.nx < KEEP.x1 && star.ny > KEEP.y0 && star.ny < KEEP.y1) return;
+    const w = (BANNER ? BANNER_W : innerWidth) * POND_SCALE, h = (BANNER ? BANNER_H : innerHeight) * POND_SCALE;
+    star.seekX = w * (KEEP.tx + Math.random() * KEEP.tw);
+    star.seekY = h * (KEEP.ty + Math.random() * KEEP.th);
     star.seekFrom = pond.time;
     star.seekUntil = pond.time + 6;
   }, 250);
 
 // The claim: three words-groups drawn in character cells; they wrap as the column narrows.
-const LINES = ["Three ponds.", "One", "fish."];
+const LINES = BANNER ? ["Jiannis Sotiropoulos"] : ["Three ponds.", "One", "fish."];
 const look = {
   tint: (x, y) => pond.tint(x * POND_SCALE, y * POND_SCALE),
   light: (x, y) => pond.light(x * POND_SCALE, y * POND_SCALE),
@@ -381,7 +399,7 @@ const look = {
 const claimSize = () => {
   const w = claimEl.parentElement.clientWidth;
   // "Three ponds." is the widest line, about 5.3em in Instrument Serif
-  const px = Math.min(innerWidth < 720 ? 112 : 184, w / 5.6);
+  const px = BANNER ? 150 : Math.min(innerWidth < 720 ? 112 : 184, w / 5.6);
   const cw = Math.max(3, Math.round(px / 27));
   return { px: Math.round(px), cw, ch: Math.round(cw * 1.3), maxW: w };
 };
@@ -401,12 +419,50 @@ const marks = LINES.map((text, i) => {
 claimEl.querySelectorAll("canvas[id]").forEach((c) => c.remove()); // the static placeholders
 const clock = () => performance.now() / 1000;
 const buildClaim = () => Promise.all(marks.map((m, i) => m.build(reduceMotion ? clock() - 10 : clock() + i * 0.25)));
-let claimSeen = true, lastDraw = 0;
+let claimSeen = true, lastDraw = 0, frozen = false;
+// Download: the pond, the name and the claim drawn into one 2x PNG (3168 px wide, enough for an A4 header at 300 dpi).
+// The claim is HTML text, so it is drawn again with fillText; the soft blur under the name is left out.
+function saveBanner() {
+  const S = 2, bs = innerWidth / BANNER_W, out = document.createElement("canvas");
+  out.width = BANNER_W * S;
+  out.height = BANNER_H * S;
+  const x = out.getContext("2d");
+  x.fillStyle = "#fff";
+  x.fillRect(0, 0, out.width, out.height);
+  x.imageSmoothingQuality = "high";
+  x.drawImage(canvas, 0, 0, out.width, out.height);
+  for (const c of lineCanvases) {
+    const r = c.getBoundingClientRect();
+    x.drawImage(c, (r.left / bs) * S, (r.top / bs) * S, (r.width / bs) * S, (r.height / bs) * S);
+  }
+  const sub = document.getElementById("banner-sub");
+  const line = (el, text, r, italic) => {
+    const cs = getComputedStyle(el);
+    x.font = `${italic ? "italic " : ""}400 ${parseFloat(cs.fontSize) * S}px "Instrument Serif", Georgia, serif`;
+    x.fillStyle = cs.color;
+    const m = x.measureText(text);
+    x.fillText(text, (r.left / bs) * S, ((r.top + r.height / 2) / bs) * S + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2);
+  };
+  const em = sub.querySelector("em"), first = document.createRange();
+  first.selectNodeContents(sub.firstChild);
+  line(sub, sub.firstChild.textContent.trim(), first.getBoundingClientRect(), false);
+  line(em, em.textContent, em.getBoundingClientRect(), true);
+  out.toBlob((b) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b);
+    a.download = `jiannis-banner-${viewKey()}-${LANG_DE ? "de" : "en"}.png`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+}
+if (BANNER) document.getElementById("banner-save").addEventListener("click", saveBanner);
+// Space freezes the banner (koi and letters), and starts it again.
+if (BANNER) addEventListener("keydown", (e) => e.code === "Space" && (e.preventDefault(), (frozen = pond.pause())));
 new IntersectionObserver(([e]) => (claimSeen = e.isIntersecting)).observe(claimEl);
 function drawClaim(now) {
   if (!reduceMotion) requestAnimationFrame(drawClaim);
   // the letters redraw at about 15 fps, like a sign; the koi under them move at full rate
-  if (!claimSeen || now - lastDraw < 66) return;
+  if (frozen || !claimSeen || now - lastDraw < 66) return;
   lastDraw = now;
   marks.forEach((m) => m.draw(now / 1000));
 }
@@ -445,6 +501,7 @@ buildClaim().then(() => {
 
 let resizeTimer = 0;
 addEventListener("resize", () => {
+  if (BANNER) bannerScale();
   fit();
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => buildClaim().then(() => {
