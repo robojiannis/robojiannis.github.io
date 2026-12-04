@@ -119,7 +119,8 @@ function row(p) {
 function render() {
   const matching = data.projects
     .filter(matches)
-    .sort((a, b) => b.yearSort - a.yearSort || b.yearStart - a.yearStart);
+    // In the TPM view the Lead Developer projects go last; otherwise newest first.
+    .sort((a, b) => (viewKey() === "tpm" ? !!a.roleTag - !!b.roleTag : 0) || b.yearSort - a.yearSort || b.yearStart - a.yearStart);
 
   const [sub, subEm] = view().sub;
   subEl.innerHTML = `${esc(sub)} <em>${esc(subEm)}</em>`;
