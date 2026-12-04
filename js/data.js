@@ -204,7 +204,7 @@ window.PORTFOLIO = {
       roles: ["tpm","hop","ops"],
       kind: "web",
       outcome: "—",
-      card: {"impact": "Workshops with teachers and artists produced the platform and a workbook teachers use to run the methods in their own classes.", "did": "Head of Product and engineer. I led a team of five, coordinated six partner teams from schools, education and art, and owned the concept and the code.", "story": "The record of three years of five art groups working in schools. Made with Mutik, funded by Stiftung Mercator.", "stat": "6", "statLabel": "partner teams from schools, education and art", "role": "Product owner and engineer. I led a team of five and owned the concept and the code."},
+      card: {"impact": "Workshops with teachers and artists produced the platform and a workbook teachers use to run the methods in their own classes.", "did": "Product lead and engineer. I led a team of five, coordinated six partner teams from schools, education and art, and owned the concept and the code.", "story": "The record of three years of five art groups working in schools. Made with Mutik, funded by Stiftung Mercator.", "stat": "6", "statLabel": "partner teams from schools, education and art", "role": "Product owner and engineer. I led a team of five and owned the concept and the code."},
       years: "2020",
       yearStart: 2020,
       yearSort: 2020,
@@ -214,9 +214,9 @@ window.PORTFOLIO = {
       story:
         "Make more art at school. Art and creative thinking are basic building blocks of a child’s education, but bringing the artistic method into schools is complicated. For three years, five art groups (fine arts, literature, music, dance and theater) worked with schools to develop formats and methods for teaching art in the classroom.\n\nKunstlabore is the online platform that documents that work and invites educators and artists to work together.",
       responsibilities: {
-        all: "As head of product and software engineer I led a team of five and coordinated six partner teams from schools, education and art, none of them tech-savvy. I owned the digital concept and the code, and ran workshops and iterations with those partners until educators could use the site and a workbook to take the methods into their own classrooms.",
+        all: "As product lead and software engineer I led a team of five and coordinated six partner teams from schools, education and art, none of them tech-savvy. I owned the digital concept and the code, and ran workshops and iterations with those partners until educators could use the site and a workbook to take the methods into their own classrooms.",
         tpm: "As Technical Product Manager I owned the digital concept and the code, with a team of five. I ran workshops and iterations with six partner teams from schools, education and art until educators could use the site and a workbook in their own classrooms.",
-        hop: "As Head of Product I led a team of five and coordinated six partner teams from schools, education and art, none of them tech-savvy. I owned the concept, ran the workshops and iterations, and shipped a site and a workbook that teachers use to take the methods into their own classes.",
+        hop: "As product lead I led a team of five and coordinated six partner teams from schools, education and art, none of them tech-savvy. I owned the concept, ran the workshops and iterations, and shipped a site and a workbook that teachers use to take the methods into their own classes.",
         ops: "I led a team of five and coordinated six partner teams from schools, education and art, none of them tech-savvy. I owned the budget, the time allocation and the roadmap of prototypes and iterations, and planned and ran the workshops with Mutik until educators could use the site and a workbook in their own classrooms.",
       },
       scopeNote:
@@ -297,7 +297,7 @@ window.PORTFOLIO = {
       roles: ["hop","ops"],
       kind: "app",
       outcome: "—",
-      card: {"impact": "Shipped on iOS and Android with Medienboard funding.", "did": "Head of Product for a team of twelve. I scoped the app from the film’s 3D world, coordinated delivery with the film partners and secured the funding.", "story": "A Unity companion app for the 3D cinema film about a sparrow who thinks he is a stork. Made with Knudsen & Streuber."},
+      card: {"impact": "Shipped on iOS and Android with Medienboard funding.", "did": "Product lead for a team of twelve. I scoped the app from the film’s 3D world, coordinated delivery with the film partners and secured the funding.", "story": "A Unity companion app for the 3D cinema film about a sparrow who thinks he is a stork. Made with Knudsen & Streuber."},
       years: "2017",
       yearStart: 2017,
       yearSort: 2017,
@@ -307,8 +307,8 @@ window.PORTFOLIO = {
       story:
         "Richard is a little sparrow who is convinced he is a stork. The 3D cinema film follows him, Olga, Kiki and a flock of pigeons. The companion app puts those characters on iOS and Android, with games and playful features built in Unity from the film’s 3D world.",
       responsibilities: {
-        all: "As Head of Product I led a team of twelve. I owned production and funding of the companion app: I scoped the mobile experience from the cinema world, coordinated delivery on iOS and Android with the film partners and secured the Medienboard funding.",
-        hop: "As Head of Product I led a team of twelve and scoped the mobile experience from the cinema world, then delivered it on iOS and Android with the film partners.",
+        all: "As product lead I led a team of twelve. I owned production and funding of the companion app: I scoped the mobile experience from the cinema world, coordinated delivery on iOS and Android with the film partners and secured the Medienboard funding.",
+        hop: "As product lead I led a team of twelve and scoped the mobile experience from the cinema world, then delivered it on iOS and Android with the film partners.",
         ops: "I led a team of twelve during development. I owned production and funding of the companion app, coordinated delivery on iOS and Android with the film partners and secured the Medienboard funding.",
       },
       scopeNote: "A 3D Unity game app, with the cinema assets cut down for phones, built by a team of twelve in 2017.",
@@ -336,7 +336,7 @@ window.PORTFOLIO = {
       story:
         "Fox and Sheep Movie Studio lets you make a birthday film for granny, explain something complicated in an easy way, or finally put the stories in your head on screen. You can bring in characters from Little Fox Music Box and Nighty Night, add effects and make the film yours with an opening and a closing.",
       responsibilities:
-      "As Head of Product I led a team of six and worked alongside Fox and Sheep while the preschool movie-maker app came together. I kept the licensed characters, effects and delivery path clear with the client. Programming and UI sat with others on the team.",
+      "As product lead I led a team of six and worked alongside Fox and Sheep while the preschool movie-maker app came together. I kept the licensed characters, effects and delivery path clear with the client. Programming and UI sat with others on the team.",
       scopeNote: "A licensed kids app built by a team of six in 2017.",
       partnersNote: "We made this with Fox and Sheep.",
       result: null,
@@ -367,7 +367,7 @@ window.PORTFOLIO = {
       story:
         "What a lovely fruit garden. The fruit looks ripe and juicy, but Theo the Raven, the cheeky thief, wants to swipe it. He tries every trick to distract you and get the fruit from your basket. Only a quick harvest of cherries, apples, pears and plums keeps him from snatching them.\n\nThe child plays directly against Theo. On his turn he creeps a little closer or starts one of many mini-games, which loosen up the game and add little surprises. This mobile version was made for the thirtieth anniversary of HABA’s classic board game Orchard. It invites children to play and learn about fruit and colours, in seventeen languages.",
       responsibilities:
-        "As Head of Product I led a team of five on the digital version of HABA’s Orchard. I ran production with Fox and Sheep and HABA for the thirtieth-anniversary mobile release, including delivery in seventeen languages. Programming and art sat with others on the team.",
+        "As product lead I led a team of five on the digital version of HABA’s Orchard. I ran production with Fox and Sheep and HABA for the thirtieth-anniversary mobile release, including delivery in seventeen languages. Programming and art sat with others on the team.",
       scopeNote: "A licensed board-game app built by a team of five in 2016.",
       partnersNote: "HABA and Fox and Sheep were the partners.",
       result: null,
@@ -409,8 +409,8 @@ window.PORTFOLIO = {
       story:
         "On a perfectly normal, totally magical hill stands a very special apple tree, full of confetti blossom, autumn leaves and rosy apples all at the same time. Beneath the apple tree lives a very small and very curious young snail called Milli. She is the only snail on Apple-Tree Hill, and when we first meet her she is not sure what it means to be a snail. She is very slow, she knows that much.\n\nBut Milli is also inquisitive, and it is her constant need to understand the world around her that fuels her adventures. When she sees Harry the Stag Beetle’s magnificent antlers, she doesn’t think “oh, that’s interesting.” She thinks: I wonder what it would be like to have antlers like that? And thus another adventure begins.",
       responsibilities: {
-        all: "As Head of Product and software engineer I led a team of six. I programmed the app, handled business development and funding and published it on the iOS and Android stores.",
-        tpm: "As software engineer and Head of Product I programmed the app and published it on the iOS and Android stores, with a team of six.",
+        all: "As product lead and software engineer I led a team of six. I programmed the app, handled business development and funding and published it on the iOS and Android stores.",
+        tpm: "As software engineer and product lead I programmed the app and published it on the iOS and Android stores, with a team of six.",
         hop: "I led a team of six and took Milli from the original idea to the iOS and Android stores. I programmed the app and handled business development and funding.",
         ops: "I led a team of six, took the app to festivals, negotiated with publishers, won two funding applications, built roadmaps with marketing and kept the budget on track. That work ended in the sale of the distribution rights to mixtvision. The app was published on iOS and Android.",
       },
