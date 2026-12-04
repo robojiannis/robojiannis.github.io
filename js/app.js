@@ -82,7 +82,7 @@ function pick(val) {
 
 function row(p) {
   const v = p.visual;
-  const roles = p.roles.map((r) => SHORT[r]).join(" · ");
+  const roles = p.roleTag || p.roles.map((r) => SHORT[r]).join(" · ");
   const partners = p.partners && p.partners.length ? p.partners.join(" · ") : "";
   const impact = p.impact !== undefined ? pick(p.impact) : [pick(p.scopeNote), pick(p.result), pick(p.awards)].filter(Boolean).join("\n\n");
   const press = (p.press || []).map((q) => `<blockquote><p>${esc(q.quote)}</p><cite>${esc(q.source)}</cite></blockquote>`).join("");

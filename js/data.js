@@ -133,7 +133,7 @@ window.PORTFOLIO = {
       name: "Migrant Lives in Pandemic Times",
       org: "honig",
       type: "hired",
-      roles: ["tpm"],
+      roles: [], roleTag: "Lead Developer",
       kind: "web",
       outcome: "—",
       card: {"impact": "Twelve film portraits, each paired with a scholar’s video and a policy brief.", "did": "I programmed the platform.", "story": "People living between countries during Covid, filmed in 2021. Produced by CERC Migration at Toronto Metropolitan University and Migration Matters in Berlin."},
@@ -146,7 +146,7 @@ window.PORTFOLIO = {
       story:
         "Twelve short portraits of people living between countries during Covid, each paired with a scholar’s video and a policy brief. Recorded in the summer of 2021. From a Chilean tutor in Oakland to a Senegalese street seller in Bilbao, the platform puts voices that were missing from the debate next to the analysis that might change their conditions.\n\nThe people in the films took part in making their own stories, from start to finish.",
       responsibilities:
-        "I was the software engineer and programmed the platform.",
+        "I was the lead developer and programmed the platform.",
       scopeNote: "A social documentary platform, made in 2021.",
       partnersNote:
         "It was produced by CERC Migration at Toronto Metropolitan University and Migration Matters in Berlin.",
@@ -162,7 +162,7 @@ window.PORTFOLIO = {
       roles: ["tpm","hop"],
       kind: "app",
       outcome: "—",
-      card: {"impact": "The recommendation engine made new audiobooks easy to find, so families listened longer and Sony’s catalogue listens grew.", "did": "Product owner and technical product manager, coordinating four engineers from first idea to after launch with Sony’s Head of New Business. I built the backend APIs, the streaming connections, and the recommendation algorithms.", "story": "A children’s audiobook app that connects to Spotify or Apple Music and recommends stories by age and interest, behind a parental gate."},
+      card: {"impact": "The recommendation engine made new audiobooks easy to find, so families listened longer and Sony’s catalogue listens grew.", "did": "Launched Ooigo, an audiobook app for Sony Music streaming from Spotify, Apple Music and Deezer; led a team of eight, including four engineers, and built the backend APIs and the recommendation engine, steered by funnel and session data, with crash reporting and performance monitoring to catch regressions before release.", "story": "A children’s audiobook app that connects to Spotify or Apple Music and recommends stories by age and interest, behind a parental gate."},
       years: "2017–2020",
       yearStart: 2017,
       yearSort: 2020,
@@ -173,9 +173,9 @@ window.PORTFOLIO = {
         "Ooigo is an audiobook app we built for Sony Music. It connects to streaming services and recommends stories by age and interest. It remembers favourite series, picks up where listening stopped and suggests series that fit the user's profile.\n\nUsers can search for series and episodes. If a result falls outside the preset profile, a parental gate appears.",
       responsibilities:
         {
-        all: "As product owner and technical product manager I coordinated four other engineers from the first idea through launch and beyond, and worked alongside Sony’s Head of New Business the whole way. I built the backend APIs, the streaming connections (Spotify, Apple Music, Deezer, Napster) and the recommendation algorithms.",
-        tpm: "As technical product manager I coordinated four other engineers from the first idea through launch and beyond. I built the backend APIs, the streaming connections (Spotify, Apple Music, Deezer, Napster) and the recommendation algorithms.",
-        hop: "As Head of Product I took Ooigo from the first idea through launch and beyond, with four other engineers, and worked alongside Sony’s Head of New Business the whole way. I also built the backend APIs, the streaming connections (Spotify, Apple Music, Deezer, Napster) and the recommendation algorithms.",
+        all: "Launched Ooigo, an audiobook app for Sony Music streaming from Spotify, Apple Music and Deezer; led a team of eight, including four engineers, and built the backend APIs and the recommendation engine, steered by funnel and session data, with crash reporting and performance monitoring to catch regressions before release.",
+        tpm: "Launched Ooigo, an audiobook app for Sony Music streaming from Spotify, Apple Music and Deezer; led a team of eight, including four engineers, and built the backend APIs and the recommendation engine, steered by funnel and session data, with crash reporting and performance monitoring to catch regressions before release.",
+        hop: "Launched Ooigo, an audiobook app for Sony Music streaming from Spotify, Apple Music and Deezer; led a team of eight, including four engineers, and built the backend APIs and the recommendation engine, steered by funnel and session data, with crash reporting and performance monitoring to catch regressions before release. I worked alongside Sony’s Head of New Business throughout.",
       },
       scopeNote: "A live product built by a team of eight, from 2017 to 2020.",
       partnersNote: "Sony Music was the partner.",
@@ -205,9 +205,9 @@ window.PORTFOLIO = {
       kind: "web",
       outcome: "—",
       card: {"impact": "Workshops with teachers and artists produced the platform and a workbook teachers use to run the methods in their own classes.", "did": "Head of Product and engineer. I led a team of five, coordinated six partner teams from schools, education and art, and owned the concept and the code.", "story": "The record of three years of five art groups working in schools. Made with Mutik, funded by Stiftung Mercator.", "stat": "6", "statLabel": "partner teams from schools, education and art", "role": "Product owner and engineer. I led a team of five and owned the concept and the code."},
-      years: "2018–2019",
-      yearStart: 2018,
-      yearSort: 2019,
+      years: "2020",
+      yearStart: 2020,
+      yearSort: 2020,
       scope: "mid",
       partners: ["Mutik", "Stiftung Mercator"],
       team: "5",
@@ -220,7 +220,7 @@ window.PORTFOLIO = {
         ops: "I led a team of five and coordinated six partner teams from schools, education and art, none of them tech-savvy. I owned the budget, the time allocation and the roadmap of prototypes and iterations, and planned and ran the workshops with Mutik until educators could use the site and a workbook in their own classrooms.",
       },
       scopeNote:
-        "An arts-education platform built by a team of five, from 2018 to 2019. Workshops and iterations led to a workbook that lets teachers across the country replicate the methods for teaching art in schools.",
+        "An arts-education platform built by a team of five in 2020. Workshops and iterations led to a workbook that lets teachers across the country replicate the methods for teaching art in schools.",
       partnersNote:
         "We made this with Mutik GmbH. Stiftung Mercator funded the programme.",
       result: null,
@@ -252,7 +252,7 @@ window.PORTFOLIO = {
       },
       impact: {
         all: "A console, streaming and PC game built by a team of sixteen, from 2016 until its release in 2020.\n\nIt won Gamescom 2019 Best Indie Game, the Deutscher Computerspielpreis 2021 for best Family Game and Apple TV Game of the Year 2022.",
-        ops: "From 2016 to its release on December 3, 2020. THQ Nordic Mobile published it, with additional funding from Medienboard and Nordmedia. It won Gamescom 2019 Best Indie Game and the Deutscher Computerspielpreis 2021.",
+        ops: "From 2016 to its release on December 3, 2020. THQ Nordic Mobile published it, with additional funding from Medienboard and Nordmedia. It won Gamescom 2019 Best Indie Game, the Deutscher Computerspielpreis 2021 and Apple TV Game of the Year 2022.",
         hop: "Released on December 3, 2020 on eight platforms: Steam, Epic, GOG, Switch, Xbox, PlayStation, Stadia and Apple TV. It won Gamescom 2019 Best Indie Game, the Deutscher Computerspielpreis 2021 and Apple TV Game of the Year 2022.",
       },
       scopeNote: "A console, streaming and PC game built by a team of sixteen, from 2016 until its release in 2020.",
@@ -456,7 +456,7 @@ window.PORTFOLIO = {
       name: "Atterwasch",
       org: "honig",
       type: "hired",
-      roles: ["tpm"],
+      roles: [], roleTag: "Lead Developer",
       kind: "web",
       outcome: "Lovie, Lead, Communication Arts, Awwwards",
       card: {"did": "I programmed the site, shaped the scrolling so readers set their own pace, and coordinated with the media partners.", "story": "A web documentary about a Brandenburg village facing an open-cast coal mine. With ARTE Future, MIZ Babelsberg and the Rudolf Augstein Stiftung."},
@@ -469,7 +469,7 @@ window.PORTFOLIO = {
       story:
         "Atterwasch is a web documentary about the German village of the same name, which faces being cleared for a brown-coal open-cast mine even though it stands for Germany’s energy transition. Over a year, from 2013 to 2014, it follows the uncertainty the residents lived with. Interactive parallax scrolling takes an inventory of the mining area in Lower Brandenburg and unfolds the fate of a region and its people, caught between relocation and home, unemployment and large corporations, conservation and energy policy. It is a black-and-white footprint of a village that will soon be history.",
       responsibilities:
-        "As software engineer I worked in a team of five. I programmed the site and shaped the UX so that readers set their own pace through the village. I helped coordinate the project with the partners and the team, and the integration with the other media partners.",
+        "As lead developer I worked in a team of five. I programmed the site and shaped the UX so that readers set their own pace through the village. I helped coordinate the project with the partners and the team, and the integration with the other media partners.",
       scopeNote: "A public-media web documentary built by a team of five, from 2013 to 2014.",
       partnersNote: "We made this with ARTE Future, MIZ Babelsberg, and the Rudolf Augstein Stiftung.",
       result: null,
@@ -492,7 +492,7 @@ window.PORTFOLIO = {
       name: "Disaster Resilience Journal",
       org: "honig",
       type: "hired",
-      roles: ["tpm"],
+      roles: [], roleTag: "Lead Developer",
       kind: "web",
       outcome: "9.3 million people reached in under two months",
       card: {"impact": "Reached more than 9.3 million people in under two months.", "did": "I programmed the mini-games and coordinated the partner and media integrations.", "story": "A web documentary for the International Federation of Red Cross and Red Crescent Societies: 42 pieces in 11 languages, made with Helios Design Labs."},
@@ -504,7 +504,7 @@ window.PORTFOLIO = {
       team: "5",
       story:
         "An interactive web documentary built around forty-two short pieces in eleven languages: photo and video essays, interviews, games and quizzes. Viewers could contribute their own resilience stories, and the campaign ran across web, mobile, social and live events.",
-      responsibilities: "I was the software engineer. I programmed the mini-games and helped coordinate the project with the partners and the team, and the integration with the other media partners.",
+      responsibilities: "I was the lead developer. I programmed the mini-games and helped coordinate the project with the partners and the team, and the integration with the other media partners.",
       scopeNote: "A humanitarian web documentary built by a team of five in 2014.",
       partnersNote:
         "The Red Cross — the International Federation of Red Cross and Red Crescent Societies — commissioned it; Helios Design Labs produced it with us.",
@@ -522,7 +522,7 @@ window.PORTFOLIO = {
       name: "Everyday Rebellion",
       org: "honig",
       type: "hired",
-      roles: ["tpm"],
+      roles: [], roleTag: "Lead Developer",
       kind: "app",
       outcome: "—",
       card: {"impact": "People sent in their own material, and the best of it was curated and shown next to the film.", "did": "I programmed the app and the backend that screens, curates and highlights what people sent in.", "story": "Companion app to a feature documentary about creative nonviolent activism. With Kloos & Co. and Golden Girls Filmproduktion, funded by Medienboard."},
@@ -535,7 +535,7 @@ window.PORTFOLIO = {
       story:
         "A companion app to a feature documentary about creative nonviolent activism. It works as a practical guide and information hub connected to the film and the site. The app was built around user-generated content: people contributed their own material, so the project kept growing beyond the film.",
       responsibilities:
-        "I was the software engineer. I programmed the app and built the backend that screens, curates and highlights user-generated content and connects it to the film.",
+        "I was the lead developer. I programmed the app and built the backend that screens, curates and highlights user-generated content and connects it to the film.",
       scopeNote: "A documentary companion app built by a team of six in 2014.",
       partnersNote:
         "Kloos & Co. and Golden Girls Filmproduktion were the partners. Medienboard funded it.",
@@ -581,7 +581,7 @@ window.PORTFOLIO = {
       name: "Sing with Jessie J",
       org: "honig",
       type: "hired",
-      roles: ["tpm"],
+      roles: [], roleTag: "Lead Developer",
       kind: "web",
       outcome: "—",
       card: {"impact": "More than 10,000 views and 1,000 shares in the first weeks, in eight languages and 30+ countries. Universal Music Germany’s first interactive project distributed internationally.", "did": "I programmed the karaoke app with one other developer: webcam sync, bitmap tracking, Facebook Connect and the backend.", "story": "A Facebook karaoke app promoting Jessie J’s single Price Tag."},
@@ -594,7 +594,7 @@ window.PORTFOLIO = {
       story:
         "A Facebook karaoke app and a YouTube video for Universal Music, promoting Jessie J’s single Price Tag to teenage girls. Your webcam synced to a prerecorded video, Facebook Connect pulled in some of your info and the tracking rewarded you for dancing along.",
       responsibilities:
-        "I was the software engineer. I programmed the karaoke app and coordinated with another developer on the webcam, the bitmap tracking, Facebook Connect and the backend that ran it in eight languages.",
+        "I was the lead developer. I programmed the karaoke app and coordinated with another developer on the webcam, the bitmap tracking, Facebook Connect and the backend that ran it in eight languages.",
       scopeNote: "A music-campaign experiment built by a team of eight in 2011.",
       partnersNote: "Universal Music was the partner.",
       result:
@@ -613,7 +613,7 @@ window.PORTFOLIO = {
       name: "Notruf Deutschland",
       org: "honig",
       type: "hired",
-      roles: ["tpm"],
+      roles: [], roleTag: "Lead Developer",
       kind: "web",
       outcome: "—",
       card: {"impact": "The interactive page went viral with hundreds of thousands of views.", "did": "I programmed the interactive player: the viewer’s photo composited live into the episodes, Facebook import, and face detection so only single-face photos were used.", "story": "An interactive drama about how reality TV manipulates people, made for MyVideo with Medienboard funding. Seven five-minute episodes."},
@@ -626,7 +626,7 @@ window.PORTFOLIO = {
       story:
         "Notruf Deutschland is an interactive drama told across several platforms. It sets out to provoke a public debate about reality TV by showing how reality shows work: they frame the participants, manipulate content and deceive the viewers. At its core is a scripted reality show that gradually breaks every moral and social convention.\n\nIt blends reality and fiction in a puzzle for the audience to unravel. Viewers find backstage material from the show, discuss what such a format means and eventually take action to stop it. Seven episodes of five minutes each.",
       responsibilities:
-        "I was the software engineer. I programmed the interactive player: live compositing of the viewer’s photo at preset timecodes, Facebook photo import, and a face-recognition step so that only pictures with one face were used.",
+        "I was the lead developer. I programmed the interactive player: live compositing of the viewer’s photo at preset timecodes, Facebook photo import, and a face-recognition step so that only pictures with one face were used.",
       scopeNote: "An experimental web series built by a team of eight, from 2010 to 2011.",
       partnersNote: "We made this for MyVideo, with funding from Medienboard.",
       result: null,
