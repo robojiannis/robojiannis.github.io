@@ -2,8 +2,8 @@ import { createAsciiReveal } from "./vendor/ascii-reveal.js";
 import { asciiSelect } from "./ascii-select.js?v=6";
 import { renderContributions } from "./contributions.js?v=5";
 
-const ROLE = { tpm: "Technical Product Manager", hop: "Head of Product", ops: "Operations" };
-const SHORT = { ...ROLE, tpm: "Technical Product Manager" };
+const ROLE = { tpm: "Technical product", hop: "Product", ops: "Operations" };
+const SHORT = { ...ROLE };
 const KIND = { game: "Game", web: "Web", app: "App" };
 // Old ?role= values from earlier CVs and links.
 const OLD_ROLE = { technical: "tpm", solutions: "tpm", programming: "tpm", product: "hop", lead: "hop", management: "hop", production: "ops" };
