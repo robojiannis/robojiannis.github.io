@@ -2,7 +2,7 @@ import { createAsciiReveal } from "./vendor/ascii-reveal.js";
 import { asciiSelect } from "./ascii-select.js?v=6";
 import { renderContributions } from "./contributions.js?v=5";
 
-const ROLE = { tpm: "Technical product", hop: "Product", ops: "Operations" };
+const ROLE = { tpm: "Tech PM", hop: "Product", ops: "Operations" };
 const SHORT = { ...ROLE };
 const KIND = { game: "Game", web: "Web", app: "App" };
 // Old ?role= values from earlier CVs and links.
