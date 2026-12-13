@@ -30,6 +30,12 @@ window.PORTFOLIO = {
       lede: "Co-founder and managing director of Honig Studios for sixteen years, behind its games, apps and web platforms: budgets, contracts, payroll and hiring, a team grown from 4 to 35, and 10+ public funding programmes delivered.",
       cv: { EN: "media/CVs/Sotiropoulos - Operations - CV (en).pdf" },
     },
+    games: {
+      facts: [[18, "", "", "years building software products"], [300, "", "K", "users: scaled a product from prototype"], [5, "€", "M", "managed for a single project"], [14, "", "", "industry awards for shipped work"]],
+      sub: ["A Senior Game Producer,", "who also leads product and runs operations."],
+      lede: "Co-founder of Honig Studios in Berlin, 2010 to 2026: sixteen years of games, apps and web platforms, from first prototype to live ops.",
+      cv: null,
+    },
   },
   projects: [
     {

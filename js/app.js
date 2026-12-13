@@ -2,7 +2,7 @@ import { createAsciiReveal } from "./vendor/ascii-reveal.js";
 import { asciiSelect } from "./ascii-select.js?v=6";
 import { renderContributions } from "./contributions.js?v=5";
 
-const ROLE = { tpm: "Tech PM", hop: "Product", ops: "Operations" };
+const ROLE = { tpm: "Tech PM", hop: "Product", ops: "Operations", games: "Games" };
 const SHORT = { ...ROLE };
 const KIND = { game: "Game", web: "Web", app: "App" };
 // Old ?role= values from earlier CVs and links.
@@ -44,8 +44,10 @@ function writeQuery() {
 
 const esc = (v) =>
   String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+// ?role=games is a URL-only pick: these projects, with no entry in the role dropdown.
+const GAMES_PICK = new Set(["whether", "lost-glitches", "el-hijo", "richard-the-stork", "movie-creator", "obstgarten", "milli"]);
 const matches = (p) =>
-  (!state.roles.length || p.roles.some((r) => state.roles.includes(r))) && (!state.kinds.length || state.kinds.includes(p.kind));
+  (!state.roles.length || state.roles.some((r) => (r === "games" ? GAMES_PICK.has(p.id) : p.roles.includes(r)))) && (!state.kinds.length || state.kinds.includes(p.kind));
 // The hero speaks to one role only when exactly one is picked; otherwise it is the neutral default.
 const viewKey = () => (state.roles.length === 1 ? state.roles[0] : "all");
 const view = () => data.views[viewKey()];
