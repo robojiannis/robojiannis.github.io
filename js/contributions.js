@@ -1,12 +1,12 @@
 // GitHub contributions as pond cells: one small tile per day, one column per week, Sunday at the
 // top, sized like the koi's own cells and with no glyphs. Quiet days are faint water cells that
-// shimmer; busy days are koi-grey; the busiest are kohaku orange. Step through the last five
-// calendar years with the arrows; each year fades in from the left.
+// shimmer; busy days are koi-grey; the busiest are kohaku orange. Step through the calendar
+// years since 2021 with the arrows; each year fades in from the left.
 // Data: data/contributions.json (date -> count, private included), written by scripts/fetch-contributions.py.
 
 const WEEKS = 53;
 const DAY = 864e5;
-const YEARS = 5;
+const FIRST = 2021;
 const fmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
 const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -58,7 +58,7 @@ export async function renderContributions(root, { reduce }) {
     cap.textContent = base;
     label.textContent = year;
     grid.setAttribute("aria-label", `${base}. A calendar of daily GitHub activity.`);
-    prev.setAttribute("aria-disabled", String(year <= last - YEARS + 1));
+    prev.setAttribute("aria-disabled", String(year <= FIRST));
     next.setAttribute("aria-disabled", String(year >= last));
     grid.innerHTML = days
       .map((d, i) =>
@@ -76,7 +76,7 @@ export async function renderContributions(root, { reduce }) {
 
   function step(by) {
     const to = year + by;
-    if (to > last || to < last - YEARS + 1) return;
+    if (to > last || to < FIRST) return;
     year = to;
     draw();
   }

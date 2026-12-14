@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download the last five calendar years of GitHub contributions into data/contributions.json.
+"""Download GitHub contributions since 2021, by calendar year, into data/contributions.json.
 
 Uses the authenticated `gh` CLI, so private contributions are included as counts (date -> number
 only: no repository names, commit messages or other detail). Run from the repo root:
@@ -15,7 +15,7 @@ QUERY = """query($login:String!,$from:DateTime!,$to:DateTime!){
     contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}"""
 
 years = {}
-for y in range(this_year - 4, this_year + 1):
+for y in range(2021, this_year + 1):
     out = subprocess.run(
         ["gh", "api", "graphql", "-f", f"query={QUERY}", "-f", f"login={login}",
          "-f", f"from={y}-01-01T00:00:00Z", "-f", f"to={y}-12-31T23:59:59Z"],

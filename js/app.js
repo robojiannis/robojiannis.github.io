@@ -1,6 +1,6 @@
 import { createAsciiReveal } from "./vendor/ascii-reveal.js";
 import { asciiSelect } from "./ascii-select.js?v=6";
-import { renderContributions } from "./contributions.js?v=5";
+import { renderContributions } from "./contributions.js?v=6";
 
 const ROLE = { tpm: "Tech PM", hop: "Product", ops: "Operations", games: "Games" };
 const SHORT = { ...ROLE };
